@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | PC Gaming Help</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #101318;
+color: #f1f5f9;
+line-height: 1.6;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 22px 8%;
+background: #171c23;
+border-bottom: 1px solid #29313b;
+}
+
+.logo {
+font-size: 25px;
+font-weight: bold;
+color: #65e6a5;
+}
+
+nav {
+display: flex;
+gap: 22px;
+flex-wrap: wrap;
+}
+
+nav a {
+color: #cbd5e1;
+text-decoration: none;
+font-size: 14px;
+}
+
+nav a:hover {
+color: #65e6a5;
+}
+
+.hero {
+text-align: center;
+padding: 85px 20px 65px;
+background: linear-gradient(135deg, #151d26, #101318);
+}
+
+.hero h1 {
+font-size: 46px;
+margin-bottom: 15px;
+}
+
+.hero h1 span {
+color: #65e6a5;
+}
+
+.hero p {
+max-width: 650px;
+margin: 0 auto 28px;
+color: #aab5c2;
+font-size: 17px;
+}
+
+.button {
+display: inline-block;
+background: #65e6a5;
+color: #101318;
+padding: 13px 25px;
+border-radius: 7px;
+text-decoration: none;
+font-weight: bold;
+}
+
+.button:hover {
+background: #45c98a;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.button.premium-button {
+    background: transparent;
+    color: #65e6a5;
+    border: 1px solid #65e6a5;
+}
+
+.button.premium-button:hover {
+    background: rgba(101, 230, 165, 0.12);
+}
+
+.section {
+padding: 55px 8%;
+}
+
+.section h2 {
+font-size: 28px;
+margin-bottom: 10px;
+}
+
+.section-intro {
+color: #9ca8b6;
+margin-bottom: 30px;
+}
+
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+gap: 20px;
+}
+
+.card {
+background: #1a2029;
+border: 1px solid #2b3541;
+border-radius: 12px;
+padding: 25px;
+transition: 0.2s;
+}
+
+.card:hover {
+transform: translateY(-4px);
+border-color: #65e6a5;
+}
+
+.card h3 {
+margin-bottom: 10px;
+color: #65e6a5;
+}
+
+.card p {
+color: #aab5c2;
+font-size: 14px;
+margin-bottom: 18px;
+}
+
+.card a {
+color: #65e6a5;
+text-decoration: none;
+font-weight: bold;
+}
+
+footer {
+background: #171c23;
+border-top: 1px solid #29313b;
+padding: 30px 8%;
+text-align: center;
+color: #8995a3;
+}
+
+footer a {
+color: #65e6a5;
+text-decoration: none;
+margin: 0 9px;
+font-size: 14px;
+}
+
+@media (max-width: 650px) {
+header {
+flex-direction: column;
+gap: 15px;
+}
+
+nav {
+justify-content: center;
+gap: 13px;
+}
+
+.hero h1 {
+font-size: 34px;
+}
+}
+</style>
+
+<style>
+/* GameSense shared navigation */
+.gs-site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 16px clamp(18px, 5vw, 64px);
+    background: #171c23;
+    border-bottom: 1px solid #303b48;
+}
+.gs-site-header .gs-logo {
+    color: #65e6a5;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.gs-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+.gs-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 0;
+}
+.gs-nav a:hover,
+.gs-nav a[aria-current="page"] {
+    color: #65e6a5;
+}
+.gs-nav a[aria-current="page"] {
+    font-weight: 700;
+}
+@media (max-width: 700px) {
+    .gs-site-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .gs-nav {
+        justify-content: center;
+        gap: 8px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="gs-site-header">
+<div class="logo">GameSense</div>
+
+<nav class="gs-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="diagnose.html">Diagnose</a><a href="optimize.html">Optimize</a><a href="compatibility.html">Compatibility</a><a href="pc-scanner.html">PC Scanner</a><a href="premium.html">Premium</a></nav>
+</header>
+
+<section class="hero">
+<h1>Get More From Your <span>PC</span></h1>
+
+<p>
+Diagnose PC problems, understand your hardware,
+and discover ways to improve your gaming experience
+with GameSense.
+</p>
+
+<div class="hero-actions">
+<a href="diagnose.html" class="button">Start Diagnosing</a>
+<a href="premium.html" class="button premium-button">Explore Premium →</a>
+</div>
+</section>
+
+<section class="section">
+<h2>What do you need help with?</h2>
+<p class="section-intro">
+Choose a tool to get started.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>PC Diagnosis</h3>
+<p>
+Find possible causes of FPS drops, crashes,
+high ping, freezing, and audio problems.
+</p>
+<a href="diagnose.html">Start Diagnosis →</a>
+</div>
+
+<div class="card">
+<h3>PC Optimization</h3>
+<p>
+Get recommendations to improve your PC's
+performance and gaming experience.
+</p>
+<a href="optimize.html">Optimize Your PC →</a>
+</div>
+
+<div class="card">
+<h3>Hardware Compatibility</h3>
+<p>
+Review your PC components and check
+important compatibility considerations.
+</p>
+<a href="compatibility.html">Check Compatibility →</a>
+</div>
+
+<div class="card">
+<h3>PC Profile Scanner</h3>
+<p>
+Enter your PC specifications and receive
+a personalized overview with recommendations.
+</p>
+<a href="pc-scanner.html">Open PC Scanner →</a>
+</div>
+
+<div class="card">
+<h3>Performance Guide</h3>
+<p>
+Learn about PC performance and common
+settings that affect gaming.
+</p>
+<a href="performance.html">Read Guide →</a>
+</div>
+
+<div class="card">
+<h3>PC Hardware Guide</h3>
+<p>
+Understand CPUs, GPUs, RAM, storage,
+cooling, and other PC components.
+</p>
+<a href="pc-guide.html">Learn About Hardware →</a>
+</div>
+
+<div class="card">
+<h3>Windows Guide</h3>
+<p>
+Learn about Windows settings and
+common PC troubleshooting steps.
+</p>
+<a href="windows-guide.html">Read Windows Guide →</a>
+</div>
+
+<div class="card">
+<h3>GameSense Premium</h3>
+<p>
+Explore the Premium preview for more detailed,
+hardware-based optimization recommendations.
+</p>
+<a href="premium.html">Explore Premium →</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>GameSense — Understand Your PC. Improve Your Experience.</p>
+
+<br>
+
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</footer>
+
+</body>
+</html>
+
