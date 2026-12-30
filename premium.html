@@ -1,430 +1,47 @@
-<! DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GameSense Premium</title>
-
 <style>
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-
-body {
-font-family: Arial, sans-serif;
-background: #101318;
-color: #f1f5f9;
-line-height: 1.6;
-}
-
-header {
-background: #171c23;
-padding: 20px 8%;
-border-bottom: 1px solid #29313b;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-
-.logo {
-color: #65e6a5;
-font-size: 25px;
-font-weight: bold;
-text-decoration: none;
-}
-
-nav a {
-color: #cbd5e1;
-text-decoration: none;
-margin-left: 20px;
-font-size: 14px;
-}
-
-nav a:hover {
-color: #65e6a5;
-}
-
-.hero {
-text-align: center;
-padding: 65px 20px;
-}
-
-.hero h1 {
-font-size: 40px;
-}
-
-.hero span {
-color: #65e6a5;
-}
-
-.hero p {
-color: #aab5c2;
-max-width: 650px;
-margin: 12px auto;
-}
-
-.badge {
-display: inline-block;
-background: #203b30;
-color: #65e6a5;
-padding: 6px 13px;
-border-radius: 20px;
-font-size: 12px;
-margin-bottom: 15px;
-}
-
-.container {
-max-width: 1050px;
-margin: auto;
-padding: 20px;
-}
-
-.panel {
-background: #1a2029;
-border: 1px solid #2b3541;
-border-radius: 12px;
-padding: 28px;
-margin-bottom: 25px;
-}
-
-.panel h2 {
-color: #65e6a5;
-margin-bottom: 8px;
-}
-
-.description {
-color: #9ca8b6;
-font-size: 14px;
-margin-bottom: 22px;
-}
-
-.form-grid {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 18px;
-}
-
-label {
-display: block;
-margin-bottom: 7px;
-font-size: 14px;
-color: #cbd5e1;
-}
-
-input, select {
-width: 100%;
-padding: 12px;
-background: #101318;
-color: white;
-border: 1px solid #354150;
-border-radius: 6px;
-font-size: 14px;
-}
-
-button {
-background: #65e6a5;
-color: #101318;
-border: none;
-padding: 13px 20px;
-border-radius: 6px;
-font-weight: bold;
-cursor: pointer;
-margin-top: 22px;
-}
-
-button:hover {
-background: #45c98a;
-}
-
-#results {
-display: none;
-}
-
-.result-item {
-background: #101318;
-border: 1px solid #303b48;
-padding: 17px;
-border-radius: 8px;
-margin-top: 13px;
-}
-
-.result-item h3 {
-color: #65e6a5;
-margin-bottom: 5px;
-}
-
-.result-item p {
-color: #b7c1cd;
-font-size: 14px;
-}
-
-.notice {
-color: #9ca8b6;
-font-size: 12px;
-margin-top: 18px;
-}
-
-footer {
-text-align: center;
-padding: 30px;
-color: #8995a3;
-border-top: 1px solid #29313b;
-margin-top: 40px;
-}
-
-@media(max-width: 650px) {
-header {
-flex-direction: column;
-gap: 12px;
-}
-
-nav a {
-margin: 0 6px;
-}
-
-.form-grid {
-grid-template-columns: 1fr;
-}
-
-.hero h1 {
-font-size: 32px;
-}
-}
+*{box-sizing:border-box}body{margin:0;background:#101318;color:#f1f5f9;font:16px/1.6 Arial,sans-serif}header{background:#171c23;border-bottom:1px solid #303b48;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.logo{color:#65e6a5;font-size:23px;font-weight:bold;text-decoration:none}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#cbd5e1;text-decoration:none;font-size:14px}nav a:hover,nav .active{color:#65e6a5}.hero{text-align:center;padding:58px 20px 35px}.badge{display:inline-block;background:#203b30;color:#65e6a5;padding:5px 13px;border-radius:20px;font-size:12px}.hero h1{font-size:clamp(32px,5vw,46px);margin:13px 0}.hero h1 span,h2{color:#65e6a5}.hero p{max-width:680px;margin:10px auto;color:#aab5c2}.warning{max-width:850px;margin:20px auto 0;padding:12px;border:1px solid #65512b;background:#292316;color:#f5d99c;border-radius:8px;font-size:13px}.wrap{max-width:1080px;margin:auto;padding:18px 20px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{background:#1a2029;border:1px solid #303b48;border-radius:12px;padding:22px}.card.featured{border-color:#65e6a5}.card h3{margin:0}.price{font-size:32px;font-weight:bold;margin:8px 0}.price small{font-size:12px;color:#aab5c2}.card p,.muted{color:#aab5c2;font-size:14px}.card ul{padding-left:19px;color:#d5dde6;font-size:13px}.card li{padding:4px 0}.status{color:#f0c674;font-size:12px}.panel{margin-top:25px}.panel h2{margin:0 0 4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}label{display:block;color:#cbd5e1;font-size:13px;margin-bottom:6px}input,select{width:100%;padding:12px;background:#101318;color:white;border:1px solid #354150;border-radius:7px;font-size:14px}button{border:0;border-radius:7px;padding:12px 18px;margin-top:18px;background:#65e6a5;color:#101318;font-weight:bold;cursor:pointer}button:hover{background:#45c98a}.secondary{background:#303b48;color:white;margin-left:8px}#results{display:none}.report{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.item{background:#101318;border:1px solid #303b48;border-radius:8px;padding:15px}.item h3{color:#65e6a5;margin:0 0 6px;font-size:16px}.item p{color:#c3ccd6;font-size:13px;margin:0}.notice{font-size:12px;color:#9ca8b6;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:15px}td,th{padding:10px 6px;border-bottom:1px solid #303b48;text-align:left}th{color:#65e6a5}td:not(:first-child),th:not(:first-child){text-align:center}footer{text-align:center;color:#8995a3;border-top:1px solid #29313b;padding:28px;margin-top:35px;font-size:13px}@media(max-width:720px){.plans{grid-template-columns:1fr}.grid,.report{grid-template-columns:1fr}header{justify-content:center;flex-direction:column}nav{justify-content:center}}
 </style>
 </head>
-
 <body>
-
-<header>
-<a href="index.html" class="logo">GameSense</a>
-
-<nav>
-<a href="index.html">Home</a>
-<a href="diagnose.html">Diagnose</a>
-<a href="optimize.html"> Optimize</a>
-<a href="pc-scanner.html">PC Scanner</a>
-</nav>
-</header>
-
-<section class="hero">
-<div class="badge">GAMESENSE PREMIUM PREVIEW</div>
-
-<h1>Personalized <span>Optimization</span></h1>
-
-<p>
-Get recommendations based on your PC hardware,
-Windows version, and the games you play.
-</p>
-</section>
-
-<main class="container">
-
-<section class="panel">
-<h2>Your PC Information</h2>
-
-<p class="description">
-Enter your specifications so GameSense can
-generate recommendations for your setup.
-</p>
-
-<form id="premiumForm">
-
-<div class="form-grid">
-
-<div>
-<label for="cpu">Processor (CPU)</label>
-<input id="cpu" required
-placeholder="Example: Ryzen 5 5600">
+<header><a class="logo" href="index.html">GameSense</a><nav><a href="index.html">Home</a><a href="diagnose.html">Diagnose</a><a href="optimize.html">Optimize</a><a href="compatibility.html">Compatibility</a><a href="pc-scanner.html">PC Scanner</a><a class="active" href="premium.html">Premium</a></nav></header>
+<section class="hero"><span class="badge">GAMESENSE PREMIUM</span><h1>Go deeper with <span>your PC.</span></h1><p>Explore the planned Premium experience: more detailed PC reports, game-focused recommendations, and tools to help you understand your hardware.</p><div class="warning"><b>Preview status:</b> These plans and prices are proposals, not active products. Checkout, accounts, paid access, cloud reports, and advanced hardware analysis are not connected. No payment can be made on this page.</div></section>
+<main class="wrap">
+<h2 style="text-align:center">Choose your level</h2><p class="muted" style="text-align:center;margin-top:0">Proposed one-time prices — not currently available for purchase.</p>
+<div class="plans">
+<section class="card"><h3>Pro</h3><div class="price">$2.99 <small>/ one time</small></div><p>For players who want a clearer starting point.</p><ul><li>Personalized recommendations</li><li>Basic hardware overview</li><li>Windows optimization guidance</li><li>Basic game-setting guidance</li></ul><span class="status">Planned — not available yet</span></section>
+<section class="card featured"><h3>Plus</h3><div class="price">$4.99 <small>/ one time</small></div><p>For players who want a more detailed review.</p><ul><li>Everything in Pro</li><li>Expanded hardware review</li><li>Bottleneck assessment tools</li><li>Detailed optimization reports</li><li>Advanced game recommendations</li></ul><span class="status">Planned — not available yet</span></section>
+<section class="card"><h3>Ultimate</h3><div class="price">$8.99 <small>/ one time</small></div><p>For players who want the fullest planned toolkit.</p><ul><li>Everything in Plus</li><li>Multiple game profiles</li><li>Saved PC configurations</li><li>Expanded report history</li><li>More detailed hardware analysis</li></ul><span class="status">Planned — not available yet</span></section>
 </div>
-
-<div>
-<label for="gpu"> Graphics Card (GPU)</label>
-<input id="gpu" required
-placeholder="Example: RTX 3060">
-</div>
-
-<div>
-<label for="ram">RAM</label>
-<select id="ram" required>
-<option value="">Select RAM</option>
-<option value="4">4 GB</option>
-<option value="8">8 GB</option>
-<option value="16">16 GB</option>
-<option value="32">32 GB</option>
-<option value="64">64 GB</option>
-<option value="128">128 GB or more</option>
-</select>
-</div>
-
-<div>
-<label for="storage">Storage Type</label>
-<select id="storage" required>
-<option value="">Select storage</option>
-<option value="HDD">Hard Drive (HDD)</option>
-<option value="SSD">SSD</option>
-<option value="NVMe">NVMe SSD</option>
-</select>
-</div>
-
-<div>
-<label for="windows">Windows Version</label>
-<select id="windows" required>
-<option value="">Select Windows</option>
-<option value="Windows 11">Windows 11</option>
-<option value="Windows 10">Windows 10</option>
-<option value="Other">Other</option>
-</select>
-</div>
-
-<div>
-<label for="game">Main Game</label>
-<select id="game" required>
-<option value="">Select a game</option>
-<option value="Fortnite">Fortnite</option>
-<option value="Minecraft">Minecraft</option>
-<option value="Call of Duty">Call of Duty</option>
-<option value="Roblox">Roblox</option>
-<option value="GTA V">GTA V</option>
-<option value="Other">Other</option>
-</select>
-</div>
-
-</div>
-
-<button type="submit">Analyze My PC</button>
-
-</form>
-</section>
-
-<section class="panel" id="results">
-
-<h2>Your Optimization Report</h2>
-
-<p class="description">
-Recommendations based on the information you entered.
-</p>
-
-<div id="recommendations"></div>
-
-<p class="notice">
-These are preliminary recommendations, not benchmark
-results or guaranteed performance improvements.
-Review changes before applying them.
-</p>
-
-<button onclick="resetAnalysis()">Analyze Another PC</button>
-
-</section>
-
-</main>
-
-<footer>
-GameSense — Understand Your PC. Improve Your Experience.
-</footer>
-
+<section class="panel"><h2>Try the Premium PC Report</h2><p class="muted">Enter your details to generate a sample report in your browser. This preview uses simple rules and your answers; it does not benchmark or automatically detect hardware.</p>
+<form id="pcForm"><div class="grid">
+<div><label for="cpu">Processor (CPU)</label><input id="cpu" required maxlength="100" placeholder="Example: Ryzen 5 5600"></div>
+<div><label for="gpu">Graphics Card (GPU)</label><input id="gpu" required maxlength="100" placeholder="Example: RTX 3060"></div>
+<div><label for="ram">Installed RAM</label><select id="ram" required><option value="">Select RAM</option><option value="4">4 GB</option><option value="8">8 GB</option><option value="16">16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option><option value="128">128 GB or more</option></select></div>
+<div><label for="storage">Main storage type</label><select id="storage" required><option value="">Select storage</option><option>HDD</option><option>SSD</option><option>NVMe SSD</option></select></div>
+<div><label for="windows">Windows version</label><select id="windows" required><option value="">Select Windows</option><option>Windows 11</option><option>Windows 10</option><option>Other</option></select></div>
+<div><label for="game">Main game</label><select id="game" required><option value="">Select a game</option><option>Fortnite</option><option>Minecraft</option><option>Call of Duty</option><option>Roblox</option><option>GTA V</option><option>Other</option></select></div>
+<div><label for="goal">What are you trying to improve?</label><select id="goal" required><option value="">Choose a goal</option><option>Low FPS</option><option>Stuttering or freezing</option><option>Long loading times</option><option>Crashes</option><option>General optimization</option></select></div>
+<div><label for="resolution">Display resolution</label><select id="resolution"><option>Not sure / not specified</option><option>1920 × 1080 (1080p)</option><option>2560 × 1440 (1440p)</option><option>3840 × 2160 (4K)</option><option>Other</option></select></div>
+</div><button type="submit">Generate My PC Report</button><button type="reset" class="secondary">Clear Form</button></form></section>
+<section class="panel" id="results" aria-live="polite"><h2>Your PC Report</h2><p id="summary" class="muted"></p><div id="report" class="report"></div><button type="button" id="print">Print / Save Report</button><p class="notice">Educational preview only. This cannot confirm compatibility, identify a real bottleneck, measure FPS, inspect temperatures, or guarantee improvements. Check actual system readings before changing settings or buying parts.</p></section>
+<section class="panel"><h2>What's planned?</h2><p class="muted">These are intended plan differences. Planned features are not currently unlocked or implemented as paid services.</p><table><thead><tr><th>Feature</th><th>Pro</th><th>Plus</th><th>Ultimate</th></tr></thead><tbody><tr><td>Personalized recommendations</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Hardware review</td><td>Basic</td><td>Expanded</td><td>Detailed</td></tr><tr><td>Windows guidance</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Bottleneck assessment</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Detailed reports</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Multiple game profiles</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>Saved PC configurations</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table></section>
+</main><footer>GameSense — Understand Your PC. Improve Your Experience.</footer>
 <script>
-const form = document.getElementById("premiumForm");
-
-form.addEventListener("submit", function(event) {
-event.preventDefault();
-
-const cpu = document.getElementById("cpu").value.trim();
-const gpu = document.getElementById("gpu").value.trim();
-const ram = Number(document.getElementById("ram").value);
-const storage = document.getElementById("storage").value;
-const windows = document.getElementById("windows").value;
-const game = document.getElementById("game").value;
-
-const recommendations = [];
-
-recommendations.push({
-title: "Graphics Settings",
-text: "Start with your game's recommended graphics preset. Adjust resolution, shadows, and other demanding settings gradually while checking performance and stability."
-});
-
-recommendations.push({
-title: "Graphics Driver",
-text: "Check the official website or software for your GPU manufacturer to see whether a stable graphics driver update is available."
-});
-
-if (ram <= 8) {
-recommendations.push({
-title: "Memory",
-text: "Your system has " + ram + " GB of RAM. Check memory usage while gaming and close unnecessary applications if memory is running low."
-});
-} else {
-recommendations.push({
-title: "Memory",
-text: "Your system has " + ram + " GB of RAM. Check actual memory usage during gaming before deciding whether a memory upgrade is needed."
-});
-}
-
-if (storage === "HDD") {
-recommendations.push({
-title: "Storage",
-text: "Your system uses a hard drive. An SSD may improve Windows startup and game loading times, although it won't automatically increase FPS."
-});
-} else {
-recommendations.push({
-title: "Storage",
-text: "Your system uses " + storage + " storage. Keep enough free space available for Windows updates and game installations."
-});
-}
-
-recommendations.push({
-title: "Windows",
-text: "Your selected operating system is " + windows + ". Keep Windows updated and review startup applications to avoid unnecessary background activity."
-});
-
-recommendations.push({
-title: "Game-Specific Review",
-text: "Your selected game is " + game + ". Start with its recommended settings, then adjust individual options and compare performance."
-});
-
-recommendations.push({
-title: "Hardware Review",
-text: "Your processor is " + cpu + " and your graphics card is " + gpu + ". Check their usage and temperatures during gameplay before assuming either component is a bottleneck."
-});
-
-const output = document.getElementById("recommendations");
-output.innerHTML = "";
-
-recommendations.forEach(function(item) {
-const div = document.createElement("div");
-div.className = "result-item";
-
-const heading = document.createElement("h3");
-heading.textContent = item.title;
-
-const paragraph = document.createElement("p");
-paragraph.textContent = item.text;
-
-div.appendChild(heading);
-div.appendChild(paragraph);
-
-output.appendChild(div);
-});
-
-document.getElementById("results").style.display = "block";
-
-document.getElementById("results").scrollIntoView({
-behavior: "smooth"
-});
-});
-
-function resetAnalysis() {
-form.reset();
-
-document.getElementById("results").style.display = "none";
-
-window.scrollTo({
-top: 0,
-behavior: "smooth"
-});
-}
-</script>
-
-</body>
-</html>
+const form=document.getElementById('pcForm');
+form.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const ram=Number(v('ram'));const data=[
+['Hardware entered',`You entered ${v('cpu')} and ${v('gpu')}. This preview cannot identify a bottleneck without live usage, clock-speed, and temperature readings.`],
+['Memory',ram<=8?`You selected ${ram} GB. Check memory use in Task Manager while gaming and close unneeded apps if memory is nearly full.`:`You selected ${ram} GB. Check actual memory usage during gameplay before deciding whether more memory would help.`],
+['Storage',v('storage')==='HDD'?'An SSD can improve Windows startup and game loading times, but it does not automatically increase in-game FPS.':`You selected ${v('storage')}. Keep enough free space for Windows updates and game files.`],
+['Windows',`Your selected system is ${v('windows')}. Keep system updates current and review startup apps you recognize and no longer need.`],
+['Game',`For ${v('game')}, start with recommended settings. Change one option at a time and compare performance in the same test area.`],
+['Your goal',`You selected ${v('goal')}. Check whether the issue happens in one game or several, then review CPU, GPU, memory, and temperature readings.`],
+['Display',`Selected resolution: ${v('resolution')}. Higher resolutions generally require more graphics processing; compare resolution and render-scale settings if needed.`]
+];document.getElementById('summary').textContent=`Report for ${v('game')} • ${v('cpu')} • ${v('gpu')}`;const out=document.getElementById('report');out.replaceChildren();data.forEach(([title,body])=>{const box=document.createElement('article');box.className='item';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=body;box.append(h,p);out.append(box)});document.getElementById('results').style.display='block';document.getElementById('results').scrollIntoView({behavior:'smooth'});});
+form.addEventListener('reset',()=>document.getElementById('results').style.display='none');
+document.getElementById('print').addEventListener('click',()=>window.print());
+</script></body></html>
