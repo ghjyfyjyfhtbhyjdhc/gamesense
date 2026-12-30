@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | FPS Diagnosis</title>
+
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 22px 8%;
+border-bottom: 1px solid #30343d;
+}
+
+.logo {
+font-size: 25px;
+font-weight: bold;
+}
+
+.logo span {
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 65px auto;
+padding: 20px;
+}
+
+h1 {
+font-size: 34px;
+margin-bottom: 12px;
+}
+
+.description {
+color: #a8adb8;
+line-height: 1.6;
+margin-bottom: 30px;
+}
+
+.progress {
+height: 6px;
+background: #30343d;
+border-radius: 10px;
+margin-bottom: 30px;
+}
+
+.progress-bar {
+height: 6px;
+width: 0%;
+background: #55d6a4;
+border-radius: 10px;
+transition: 0.3s;
+}
+
+.question-box {
+background: #22262e;
+border: 1px solid #353b46;
+padding: 28px;
+border-radius: 12px;
+}
+
+.question-box h2 {
+font-size: 21px;
+margin-bottom: 20px;
+}
+
+.answer {
+display: block;
+width: 100%;
+text-align: left;
+padding: 16px;
+margin-bottom: 12px;
+background: #292e38;
+border: 1px solid #414652;
+border-radius: 8px;
+color: white;
+cursor: pointer;
+font-size: 15px;
+}
+
+.answer:hover {
+border-color: #55d6a4;
+}
+
+.result {
+background: #22262e;
+border: 1px solid #353b46;
+border-radius: 12px;
+padding: 28px;
+line-height: 1.7;
+}
+
+.result h2 {
+color: #55d6a4;
+margin-bottom: 15px;
+}
+
+.result ul {
+padding-left: 22px;
+margin-top: 12px;
+}
+
+button {
+padding: 12px 20px;
+background: #252932;
+border: 1px solid #414652;
+color: white;
+border-radius: 7px;
+cursor: pointer;
+margin-top: 20px;
+}
+
+button:hover {
+border-color: #55d6a4;
+}
+
+.hidden {
+display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Game<span>Sense</span></div>
+</header>
+
+<main>
+
+<h1>FPS Drop Diagnosis</h1>
+
+<p class="description">
+Answer a few questions so GameSense can narrow down possible causes of your FPS problems.
+</p>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="question-box" id="questionBox">
+<h2 id="question"></h2>
+<div id="answers"></div>
+</div>
+
+<div class="result hidden" id="result"></div>
+
+<button onclick="location.href='diagnose.html'">
+Back to Troubleshooting
+</button>
+
+</main>
+
+<script>
+
+const questions = [
+{
+question: "When do you experience FPS drops?",
+answers: [
+"As soon as I start playing",
+"After playing for a while",
+"Only in certain areas or situations",
+"Randomly throughout the game"
+]
+},
+{
+question: "Does this happen in multiple games?",
+answers: [
+"Yes, almost every game",
+"No, only one game",
+"Only a few games",
+"I'm not sure"
+]
+},
+{
+question: "Did the FPS problem start recently?",
+answers: [
+"Yes, after an update",
+"Yes, after changing settings",
+"Yes, after changing hardware",
+"No, it has happened for a long time"
+]
+},
+{
+question: "What best describes the problem?",
+answers: [
+"FPS gradually gets worse",
+"FPS suddenly drops and recovers",
+"The game constantly stutters",
+"FPS stays low all the time"
+]
+}
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const questionBox = document.getElementById("questionBox");
+const resultElement = document.getElementById("result");
+const progressElement = document.getElementById("progress");
+
+function showQuestion() {
+const item = questions[currentQuestion];
+
+questionElement.textContent =
+(currentQuestion + 1) + ". " + item.question;
+
+answersElement.innerHTML = "";
+
+item.answers.forEach(answer => {
+const button = document.createElement("button");
+
+button.className = "answer";
+button.textContent = answer;
+
+button.onclick = () => selectAnswer(answer);
+
+answersElement.appendChild(button);
+});
+
+progressElement.style.width =
+(currentQuestion / questions.length * 100) + "%";
+}
+
+function selectAnswer(answer) {
+userAnswers.push(answer);
+currentQuestion++;
+
+if (currentQuestion < questions.length) {
+showQuestion();
+} else {
+showResults();
+}
+}
+
+function showResults() {
+questionBox.classList.add("hidden");
+resultElement.classList.remove("hidden");
+
+progressElement.style.width = "100%";
+
+let suggestions = [];
+
+if (userAnswers[0] === "After playing for a while") {
+suggestions.push(
+"Check CPU and GPU temperatures while gaming. Heat can sometimes reduce performance."
+);
+}
+
+if (userAnswers[1] === "Yes, almost every game") {
+suggestions.push(
+"Check whether your graphics drivers are up to date and whether background programs are using system resources."
+);
+}
+
+if (userAnswers[1] === "No, only one game") {
+suggestions.push(
+"Check that game's graphics settings, updates, and known performance issues."
+);
+}
+
+if (userAnswers[2] === "Yes, after an update") {
+suggestions.push(
+"Check whether the game or graphics driver update introduced a performance issue."
+);
+}
+
+if (userAnswers[2] === "Yes, after changing settings") {
+suggestions.push(
+"Try restoring the graphics settings you changed to their previous values."
+);
+}
+
+if (userAnswers[2] === "Yes, after changing hardware") {
+suggestions.push(
+"Check that the new hardware is compatible, properly recognized, and using the correct drivers."
+);
+}
+
+if (userAnswers[3] === "FPS stays low all the time") {
+suggestions.push(
+"Check your graphics settings, resolution, and CPU/GPU usage during gameplay."
+);
+}
+
+if (userAnswers[3] === "The game constantly stutters") {
+suggestions.push(
+"Check memory usage, background applications, and whether the game is installed on a drive with sufficient free space."
+);
+}
+
+if (userAnswers[3] === "FPS suddenly drops and recovers") {
+suggestions.push(
+"Monitor CPU/GPU temperatures and usage to look for sudden changes during gameplay."
+);
+}
+
+if (suggestions.length === 0) {
+suggestions.push(
+"Start by checking temperatures, graphics settings, driver updates, and background applications."
+);
+}
+
+resultElement.innerHTML = `
+<h2>Diagnosis Complete</h2>
+
+<p>
+Based on your answers, here are some possible areas to investigate.
+These are clues, not confirmed causes.
+</p>
+
+<ul>
+${suggestions.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<p style="margin-top:20px;color:#a8adb8;">
+Your answers:
+</p>
+
+<ul>
+${userAnswers.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<button onclick="restartDiagnosis()">Run Diagnosis Again</button>
+`;
+}
+
+function restartDiagnosis() {
+currentQuestion = 0;
+userAnswers = [];
+
+resultElement.classList.add("hidden");
+questionBox.classList.remove("hidden");
+
+showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

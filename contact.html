@@ -1,0 +1,149 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact GameSense</title>
+
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #17191e;
+color: #f4f5f7;
+}
+
+header {
+background: #20232a;
+padding: 20px 30px;
+color: #55d6a4;
+font-size: 24px;
+font-weight: bold;
+}
+
+main {
+max-width: 650px;
+margin: 50px auto;
+padding: 25px;
+}
+
+h1 {
+color: #55d6a4;
+}
+
+p {
+color: #aaa;
+line-height: 1.6;
+}
+
+form {
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+border: 1px solid #30343d;
+margin-top: 25px;
+}
+
+label {
+display: block;
+margin-top: 18px;
+}
+
+input, select, textarea {
+width: 100%;
+box-sizing: border-box;
+padding: 12px;
+margin-top: 8px;
+background: #17191e;
+color: white;
+border: 1px solid #30343d;
+border-radius: 7px;
+}
+
+textarea {
+min-height: 130px;
+resize: vertical;
+}
+
+button {
+margin-top: 20px;
+padding: 13px 22px;
+background: #55d6a4;
+color: #101a16;
+border: none;
+border-radius: 7px;
+font-weight: bold;
+cursor: pointer;
+}
+
+button:hover {
+opacity: 0.85;
+}
+
+.back {
+display: inline-block;
+margin-top: 25px;
+color: #55d6a4;
+text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>GameSense</header>
+
+<main>
+
+<h1>Contact Us</h1>
+
+<p>
+Have a question, found a problem, or have an idea
+that could improve GameSense? Send us your feedback.
+</p>
+
+<form id="contactForm">
+
+<label for="name">Your Name</label>
+<input type="text" id="name" required>
+
+<label for="email">Email Address</label>
+<input type="email" id="email" required>
+
+<label for="reason">Reason for Contact</label>
+
+<select id="reason" required>
+<option value="">Choose a reason</option>
+<option>General Question</option>
+<option>Report a Problem</option>
+<option>Feature Suggestion</option>
+<option>Website Feedback</option>
+<option>Other</option>
+</select>
+
+<label for="message">Your Message</label>
+<textarea id="message" required></textarea>
+
+<button type="submit">Submit Message</button>
+
+<p id="notice"></p>
+
+</form>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+</main>
+
+<script>
+document.getElementById("contactForm"). addEventListener("submit", function(event) {
+event.preventDefault();
+
+document.getElementById("notice").textContent =
+"Thanks for your feedback! The contact form isn't connected to a message service yet.";
+
+this.reset();
+});
+</script>
+
+</body>
+</html>

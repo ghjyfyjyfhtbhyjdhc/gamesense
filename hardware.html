@@ -1,0 +1,406 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | Hardware Diagnosis</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 20px;
+border-bottom: 1px solid #30343d;
+}
+
+header h2 {
+margin: 0;
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 45px auto;
+padding: 20px;
+}
+
+h1 {
+font-size: 32px;
+}
+
+.subtitle {
+color: #aeb4c0;
+line-height: 1.6;
+}
+
+.progress-container {
+height: 7px;
+background: #30343d;
+border-radius: 10px;
+margin: 30px 0;
+}
+
+#progress {
+height: 7px;
+width: 0%;
+background: #55d6a4;
+border-radius: 10px;
+transition: width 0.3s;
+}
+
+.question {
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 20px;
+}
+
+.question h3 {
+margin-top: 0;
+}
+
+.answers {
+display: grid;
+gap: 12px;
+margin-top: 20px;
+}
+
+button {
+background: #2b303a;
+color: #f4f5f7;
+border: 1px solid #3b414d;
+padding: 15px;
+border-radius: 8px;
+cursor: pointer;
+font-size: 15px;
+text-align: left;
+transition: 0.2s;
+}
+
+button:hover {
+border-color: #55d6a4;
+background: #303842;
+}
+
+#result {
+display: none;
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 25px;
+line-height: 1.7;
+}
+
+#result h2 {
+color: #55d6a4;
+}
+
+#result li {
+margin-bottom: 12px;
+}
+
+.back-button {
+display: inline-block;
+margin-top: 25px;
+color: #55d6a4;
+text-decoration: none;
+}
+
+.back-button:hover {
+text-decoration: underline;
+}
+
+.restart {
+background: #55d6a4;
+color: #17191e;
+font-weight: bold;
+border: none;
+text-align: center;
+margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>GameSense</h2>
+</header>
+
+<main>
+
+<h1>Hardware Problems</h1>
+
+<p class="subtitle">
+Having problems with your PC hardware? Answer these questions
+to help narrow down what might be happening.
+</p>
+
+<div class="progress-container">
+<div id="progress"></div>
+</div>
+
+<div id="diagnosis">
+<div class="question">
+<h3 id="questionText"></h3>
+<div class="answers" id="answers"></div>
+</div>
+</div>
+
+<div id="result"></div>
+
+<a class="back-button" href="diagnose.html">
+← Back to Troubleshooting
+</a>
+
+</main>
+
+<script>
+const questions = [
+{
+question: "Which hardware component are you having problems with?",
+answers: [
+" Graphics card (GPU)",
+"Processor (CPU)",
+"RAM (Memory)",
+"Storage (SSD or HDD)",
+"Power supply",
+"Motherboard",
+"Not sure"
+]
+},
+{
+question: "What is happening?",
+answers: [
+"PC won't turn on",
+"PC randomly shuts down",
+"PC is running unusually slowly",
+"Component isn't being detected",
+"Unusual noise or overheating warning",
+"Blue screen or system errors",
+"Other"
+]
+},
+{
+question: "When did the problem start?",
+answers: [
+"Today",
+"Within the last few days",
+"Within the last few weeks",
+"Since I built or upgraded my PC",
+"It's been happening for a long time"
+]
+},
+{
+question: "Does the problem happen during gaming?",
+answers: [
+"Only during gaming",
+"Even when I'm not gaming",
+"Both",
+"I haven't tested"
+]
+},
+{
+question: "Have you recently changed anything on your PC?",
+answers: [
+"Installed new hardware",
+"Updated drivers or Windows",
+"Changed PC settings",
+"Installed new software",
+"No recent changes"
+]
+}
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+function showQuestion() {
+const question = questions[currentQuestion];
+
+document.getElementById("questionText").textContent =
+question.question;
+
+document.getElementById("answers").innerHTML = "";
+
+question.answers.forEach(answer => {
+const button = document.createElement("button");
+button.textContent = answer;
+
+button.onclick = () => {
+userAnswers.push(answer);
+currentQuestion++;
+
+document.getElementById("progress").style.width =
+(currentQuestion / questions.length * 100) + "%";
+
+if (currentQuestion < questions.length) {
+showQuestion();
+} else {
+showResult();
+}
+};
+
+document.getElementById("answers").appendChild(button);
+});
+}
+
+function showResult() {
+document.getElementById("diagnosis").style.display = "none";
+
+const result = document.getElementById("result");
+result.style.display = "block";
+
+const component = userAnswers[0];
+const problem = userAnswers[1];
+const timing = userAnswers[2];
+const gaming = userAnswers[3];
+const changes = userAnswers[4];
+
+let suggestions = [];
+
+if (problem === "PC won't turn on" ||
+problem === "PC randomly shuts down") {
+suggestions.push(
+"Check that your PC's power cable and external connections are secure."
+);
+
+suggestions.push(
+"Unexpected shutdowns can have several causes, including power, temperature, or hardware problems. Consider having the PC inspected if this continues."
+);
+}
+
+if (problem === "PC is running unusually slowly") {
+suggestions.push(
+"Open Task Manager and check whether CPU, memory, or disk usage is unusually high."
+);
+
+suggestions.push(
+"Check how much free storage space is available on your main drive."
+);
+}
+
+if (problem === "Component isn't being detected") {
+suggestions.push(
+"Check Windows Device Manager for missing devices or warning symbols."
+);
+
+suggestions.push(
+"Check whether your component appears in Windows system information or the manufacturer's software."
+);
+}
+
+if (problem === "Unusual noise or overheating warning") {
+suggestions.push(
+"Check whether your PC has blocked air vents or excessive dust buildup."
+);
+
+suggestions.push(
+"If you receive overheating warnings or hear unusual mechanical noises, stop demanding tasks and have the hardware checked."
+);
+}
+
+if (problem === "Blue screen or system errors") {
+suggestions.push(
+"Write down the error message or stop code so it can be investigated."
+);
+
+suggestions.push(
+"Check Windows Update and the official hardware manufacturer's support pages for relevant updates."
+);
+}
+
+if (component === "Graphics card (GPU)") {
+suggestions.push(
+"Check whether Windows recognizes your graphics card in Device Manager."
+);
+}
+
+if (component === "RAM (Memory)") {
+suggestions.push(
+"Check the installed memory amount in Task Manager → Performance → Memory."
+);
+}
+
+if (component === "Storage (SSD or HDD)") {
+suggestions.push(
+"Check available drive space and review Windows storage health information."
+);
+}
+
+if (gaming === "Only during gaming") {
+suggestions.push(
+"Compare how the PC behaves during light tasks and gaming. High workloads can reveal temperature, power, or performance issues."
+);
+}
+
+if (changes !== "No recent changes") {
+suggestions.push(
+"Consider whether the issue began after the recent hardware, software, driver, or settings change."
+);
+}
+
+if (suggestions.length === 0) {
+suggestions.push(
+"Restart your PC and check Windows Update and Device Manager for warnings."
+);
+
+suggestions.push(
+"Record any error messages and note when the problem occurs."
+);
+}
+
+result.innerHTML = `
+<h2>Diagnosis Complete</h2>
+
+<p>
+Your answers help narrow down possible hardware issues.
+These suggestions are not a confirmed diagnosis.
+</p>
+
+<h3>Recommended Steps</h3>
+
+<ul>
+${suggestions.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<h3>Your Answers</h3>
+
+<ul>
+${questions.map((q, i) =>
+`<li><strong>${q.question}</strong><br>${userAnswers[i]}</li>`
+).join("")}
+</ul>
+
+<button class="restart" onclick="restartDiagnosis()">
+Run Diagnosis Again
+</button>
+`;
+}
+
+function restartDiagnosis() {
+currentQuestion = 0;
+userAnswers = [];
+
+document.getElementById("diagnosis").style.display = "block";
+document.getElementById("result").style.display = "none";
+document.getElementById("progress").style.width = "0%";
+
+showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>

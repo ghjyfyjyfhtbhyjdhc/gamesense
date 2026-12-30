@@ -1,0 +1,257 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Diagnosis | GameSense</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #101318;
+color: #f1f5f9;
+line-height: 1.6;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 22px 8%;
+background: #171c23;
+border-bottom: 1px solid #29313b;
+}
+
+.logo {
+color: #65e6a5;
+font-size: 25px;
+font-weight: bold;
+text-decoration: none;
+}
+
+nav {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+nav a {
+color: #cbd5e1;
+text-decoration: none;
+font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+color: #65e6a5;
+}
+
+.hero {
+text-align: center;
+padding: 65px 20px 40px;
+}
+
+.hero h1 {
+font-size: 38px;
+margin-bottom: 12px;
+}
+
+.hero h1 span {
+color: #65e6a5;
+}
+
+.hero p {
+color: #aab5c2;
+max-width: 650px;
+margin: auto;
+}
+
+.section {
+padding: 30px 8% 70px;
+}
+
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 20px;
+}
+
+.card {
+background: #1a2029;
+border: 1px solid #2b3541;
+border-radius: 12px;
+padding: 25px;
+transition: 0.2s;
+}
+
+.card:hover {
+transform: translateY(-4px);
+border-color: #65e6a5;
+}
+
+.card h2 {
+color: #65e6a5;
+font-size: 21px;
+margin-bottom: 10px;
+}
+
+.card p {
+color: #aab5c2;
+font-size: 14px;
+margin-bottom: 20px;
+}
+
+.card a {
+display: inline-block;
+color: #101318;
+background: #65e6a5;
+padding: 10px 16px;
+border-radius: 6px;
+text-decoration: none;
+font-weight: bold;
+font-size: 14px;
+}
+
+.card a:hover {
+background: #45c98a;
+}
+
+footer {
+background: #171c23;
+border-top: 1px solid #29313b;
+padding: 30px 8%;
+text-align: center;
+color: #8995a3;
+}
+
+footer a {
+color: #65e6a5;
+text-decoration: none;
+margin: 0 9px;
+font-size: 14px;
+}
+
+@media (max-width: 650px) {
+header {
+flex-direction: column;
+gap: 15px;
+}
+
+nav {
+justify-content: center;
+gap: 13px;
+}
+
+.hero h1 {
+font-size: 32px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">GameSense</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="diagnose.html" class="active">Diagnose</a>
+<a href="optimize.html"> Optimize</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="pc-scanner.html">PC Scanner</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>PC <span>Diagnosis</span></h1>
+
+<p>
+Having problems with your PC? Choose the issue you're
+experiencing and follow a guided diagnosis to explore
+possible causes and troubleshooting steps.
+</p>
+</section>
+
+<section class="section">
+
+<div class="cards">
+
+<div class="card">
+<h2>FPS Problems</h2>
+<p>
+Experiencing low FPS, stuttering, or sudden
+drops in game performance?
+</p>
+<a href="fps.html">Diagnose FPS →</a>
+</div>
+
+<div class="card">
+<h2>Game Crashes</h2>
+<p>
+Games closing unexpectedly, crashing during
+loading, or refusing to launch?
+</p>
+<a href="crashes.html">Diagnose Crashes →</a>
+</div>
+
+<div class="card">
+<h2>High Ping</h2>
+<p>
+Experiencing lag, connection problems,
+or unstable ping while gaming?
+</p>
+<a href="ping.html">Diagnose Ping →</a>
+</div>
+
+<div class="card">
+<h2>PC Freezing</h2>
+<p>
+Is your computer freezing, becoming
+unresponsive, or slowing down unexpectedly?
+</p>
+<a href="freezing.html">Diagnose Freezing →</a>
+</div>
+
+<div class="card">
+<h2>Audio Problems</h2>
+<p>
+Having trouble with missing sound,
+microphone issues, or distorted audio?
+</p>
+<a href="audio.html">Diagnose Audio →</a>
+</div>
+
+<div class="card">
+<h2>Hardware Problems</h2>
+<p>
+Concerned about overheating, hardware
+detection, or component-related problems?
+</p>
+<a href="hardware.html">Diagnose Hardware →</a>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>GameSense — Understand Your PC. Improve Your Experience.</p>
+
+<br>
+
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="faq.html">FAQ</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a><
+/footer>
+
+</body>
+</html>

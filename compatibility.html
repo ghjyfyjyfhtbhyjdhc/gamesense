@@ -1,0 +1,343 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | Hardware Compatibility</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 20px;
+border-bottom: 1px solid #30343d;
+}
+
+header h2 {
+margin: 0;
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 45px auto;
+padding: 20px;
+}
+
+h1 {
+font-size: 32px;
+}
+
+.subtitle {
+color: #aeb4c0;
+line-height: 1.6;
+}
+
+.form-card {
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 25px;
+}
+
+label {
+display: block;
+margin-top: 20px;
+margin-bottom: 8px;
+font-weight: bold;
+}
+
+input, select {
+width: 100%;
+padding: 14px;
+background: #2b303a;
+color: white;
+border: 1px solid #3b414d;
+border-radius: 8px;
+font-size: 15px;
+}
+
+input:focus, select:focus {
+outline: none;
+border-color: #55d6a4;
+}
+
+button {
+width: 100%;
+background: #55d6a4;
+color: #17191e;
+border: none;
+padding: 15px;
+border-radius: 8px;
+font-weight: bold;
+font-size: 16px;
+cursor: pointer;
+margin-top: 25px;
+}
+
+button:hover {
+background: #70e6b8;
+}
+
+#result {
+display: none;
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 25px;
+line-height: 1.7;
+}
+
+#result h2 {
+color: #55d6a4;
+}
+
+.back-button {
+display: inline-block;
+margin-top: 25px;
+color: #55d6a4;
+text-decoration: none;
+}
+
+.note {
+color: #aeb4c0;
+font-size: 13px;
+line-height: 1.6;
+margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>GameSense</h2>
+</header>
+
+<main>
+
+<h1>Hardware Compatibility</h1>
+
+<p class="subtitle">
+Planning a PC upgrade or building a new computer?
+Enter your hardware information to identify compatibility
+details you should check.
+</p>
+
+<div class="form-card">
+
+<form id="compatibilityForm">
+
+<label for="cpu">Processor (CPU)</label>
+<input
+type="text"
+id="cpu"
+placeholder="Example: Ryzen 5 5600X"
+required
+>
+
+<label for="gpu">Graphics Card (GPU)</label>
+<input
+type="text"
+id="gpu"
+placeholder="Example: RTX 4060"
+required
+>
+
+<label for="motherboard">Motherboard</label>
+<input
+type="text"
+id="motherboard"
+placeholder="Enter motherboard model"
+>
+
+<label for="ram">RAM Capacity</label>
+<select id="ram" required>
+<option value="">Select RAM</option>
+<option>4GB</option>
+<option>8GB</option>
+<option>16GB</option>
+<option>32GB</option>
+<option>64GB</option>
+<option>128GB</ option>
+<option>Not sure</option>
+</select>
+
+<label for="storage">Storage Type</label>
+<select id="storage" required>
+<option value="">Select storage</option>
+<option>HDD</option>
+<option>SATA SSD</option>
+<option>NVMe SSD</option>
+<option>Multiple drives</option>
+<option>Not sure</option>
+</select>
+
+<label for="psu">Power Supply Wattage</label>
+<select id="psu" required>
+<option value="">Select wattage</option>
+<option>Under 400W</option>
+<option>400W–499W</option>
+<option>500W–599W</option>
+<option>600W–699W</option>
+<option>700W–799W</option>
+<option>800W–999W</option>
+<option>1000W or more</option>
+<option>Not sure</option>
+</select>
+
+<button type="submit">
+Check Compatibility
+</button>
+
+</form>
+
+<p class="note">
+Compatibility depends on exact hardware models,
+motherboard BIOS support, physical dimensions,
+power connectors, and other specifications.
+This preliminary check does not verify every requirement.
+</p>
+
+</div>
+
+<div id="result"></div>
+
+<a class="back-button" href="index.html">
+← Back to Home
+</a>
+
+</main>
+
+<script>
+
+document.getElementById("compatibilityForm"). addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const cpu = document.getElementById("cpu").value.trim();
+const gpu = document.getElementById("gpu").value.trim();
+const motherboard = document.getElementById("motherboard").value.trim();
+const ram = document.getElementById("ram").value;
+const storage = document.getElementById("storage").value;
+const psu = document.getElementById("psu").value;
+
+const result = document.getElementById("result");
+
+let checks = [];
+
+if (motherboard) {
+checks.push(
+"Verify that your motherboard supports your exact CPU model and required BIOS version."
+);
+} else {
+checks.push(
+"Enter your exact motherboard model to check CPU socket, chipset, and BIOS compatibility."
+);
+}
+
+checks.push(
+"Check your graphics card's physical length, slot requirements, and power connectors against your case and power supply."
+);
+
+checks.push(
+"Check your RAM generation, motherboard-supported speeds, capacity limits, and available memory slots."
+);
+
+if (storage === "NVMe SSD") {
+checks.push(
+"Confirm that your motherboard has a compatible M.2 slot and supports the drive's interface."
+);
+} else if (storage === "SATA SSD" || storage === "HDD") {
+checks.push(
+"Confirm that your motherboard has an available SATA connection and that your power supply has the required connector."
+);
+} else {
+checks.push(
+"Identify your storage drive's interface and confirm that your motherboard supports it."
+);
+}
+
+if (psu === "Not sure") {
+checks.push(
+"Find the exact power supply model and wattage before evaluating whether it can support your components."
+);
+} else {
+checks.push(
+"Check the power supply's exact model, quality, available connectors, and recommended wattage for your graphics card."
+);
+}
+
+result.innerHTML = `
+<h2>Compatibility Review</h2>
+
+<p>
+Your hardware information has been collected.
+The following checks are needed before confirming compatibility.
+</p>
+
+<h3>Your Components</h3>
+
+<ul>
+<li><strong>CPU:</strong> ${escapeHTML(cpu)}</li>
+<li><strong>GPU:</strong> ${escapeHTML(gpu)}</li>
+<li><strong>Motherboard:</strong> ${escapeHTML(motherboard || "Not provided")}</li>
+<li><strong>RAM:</strong> ${escapeHTML(ram)}</li>
+<li><strong>Storage:</strong> ${escapeHTML(storage)}</li>
+<li><strong>Power Supply:</strong> ${escapeHTML(psu)}</li>
+</ul>
+
+<h3>Important Compatibility Checks</h3>
+
+<ul>
+${checks.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<p>
+<strong>Result:</strong> Compatibility has not yet been confirmed.
+A complete check requires the exact model numbers and specifications.
+</p>
+
+<button onclick="resetForm()">
+Check Another PC
+</button>
+`;
+
+result.style.display = "block";
+
+result.scrollIntoView({ behavior: "smooth" });
+
+});
+
+function escapeHTML(value) {
+return value.replace(/[&<>"']/g, function(character) {
+return {
+"&": "&amp;",
+"<": "&lt;",
+">": "&gt;",
+'"': "&quot;",
+"'": "&#39;"
+}[character];
+});
+}
+
+function resetForm() {
+document.getElementById("compatibilityForm").reset();
+document.getElementById("result").style.display = "none";
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+</script>
+
+</body>
+</html>

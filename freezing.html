@@ -1,0 +1,316 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | Freezing Diagnosis</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+background:#17191e;
+color:#f4f5f7;
+font-family:Arial,sans-serif;
+}
+
+header {
+background:#20232a;
+padding:22px 8%;
+border-bottom:1px solid #30343d;
+}
+
+.logo { font-size:25px; font-weight:bold; }
+.logo span { color:#55d6a4; }
+
+main {
+max-width:750px;
+margin:65px auto;
+padding:20px;
+}
+
+h1 { font-size:34px; margin-bottom:12px; }
+
+.description {
+color:#a8adb8;
+line-height:1.6;
+margin-bottom:30px;
+}
+
+.progress {
+height:6px;
+background:#30343d;
+border-radius:10px;
+margin-bottom:30px;
+}
+
+.progress-bar {
+height:6px;
+width:0%;
+background:#55d6a4;
+border-radius:10px;
+transition:.3s;
+}
+
+.question-box,.result {
+background:#22262e;
+border:1px solid #353b46;
+padding:28px;
+border-radius:12px;
+}
+
+.question-box h2 {
+font-size:21px;
+margin-bottom:20px;
+}
+
+.answer {
+display:block;
+width:100%;
+text-align:left;
+padding:16px;
+margin-bottom:12px;
+background:#292e38;
+border:1px solid #414652;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-size:15px;
+}
+
+.answer:hover { border-color:#55d6a4; }
+
+.result { line-height:1.7; }
+.result h2 { color:#55d6a4; margin-bottom:15px; }
+.result ul { padding-left:22px; margin-top:12px; }
+
+button {
+padding:12px 20px;
+background:#252932;
+border:1px solid #414652;
+color:white;
+border-radius:7px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover { border-color:#55d6a4; }
+.hidden { display:none; }
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Game<span>Sense</span></div>
+</header>
+
+<main>
+
+<h1>PC Freezing Diagnosis</h1>
+
+<p class="description">
+Answer these questions to help investigate why your game or computer keeps freezing.
+</p>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="question-box" id="questionBox">
+<h2 id="question"></h2>
+<div id="answers"></div>
+</div>
+
+<div class="result hidden" id="result"></div>
+
+<button onclick="location.href='diagnose.html'">
+Back to Troubleshooting
+</button>
+
+</main>
+
+<script>
+
+const questions = [
+{
+question:"What exactly freezes?",
+answers:[
+"Only my game freezes",
+"My entire PC freezes",
+"My screen freezes but audio continues",
+"My PC becomes extremely slow"
+]
+},
+{
+question:"When does the freezing happen?",
+answers:[
+"While playing games",
+"When opening programs",
+"Randomly, even when doing nothing",
+"After using my PC for a while"
+]
+},
+{
+question:"How long does the freezing last?",
+answers:[
+"A few seconds",
+"Several minutes",
+"It doesn't recover until I restart",
+"It happens repeatedly"
+]
+},
+{
+question:"Does this happen in multiple games or programs?",
+answers:[
+"Yes, almost everything",
+"No, only one game",
+"Only certain programs",
+"I'm not sure"
+]
+},
+{
+question:"Did the problem start after a recent change?",
+answers:[
+"After a Windows update",
+"After a driver update",
+"After installing a program",
+"No recent changes",
+"I'm not sure"
+]
+}
+];
+
+let currentQuestion=0;
+let userAnswers=[];
+
+const questionElement=document. getElementById("question");
+const answersElement=document. getElementById("answers");
+const questionBox=document. getElementById("questionBox");
+const resultElement=document. getElementById("result");
+const progressElement=document. getElementById("progress");
+
+function showQuestion(){
+const item=questions[currentQuestion];
+
+questionElement.textContent=(currentQuestion+1)+". "+item.question;
+answersElement.innerHTML="";
+
+item.answers.forEach(answer=>{
+const button=document.createElement("button");
+button.className="answer";
+button.textContent=answer;
+button.onclick=()=>selectAnswer(answer);
+answersElement.appendChild(button);
+});
+
+progressElement.style.width=(currentQuestion/questions.length*100)+"%";
+}
+
+function selectAnswer(answer){
+userAnswers.push(answer);
+currentQuestion++;
+
+if(currentQuestion<questions.length){
+showQuestion();
+}else{
+showResults();
+}
+}
+
+function showResults(){
+questionBox.classList.add("hidden");
+resultElement.classList. remove("hidden");
+progressElement.style.width="100%";
+
+let suggestions=[];
+
+if(userAnswers[0]==="Only my game freezes"){
+suggestions.push("Investigate the affected game's files, graphics settings, updates, and known issues.");
+}
+
+if(userAnswers[0]==="My entire PC freezes"){
+suggestions.push("Investigate system memory, CPU/GPU stability, storage health, and Windows error reports.");
+}
+
+if(userAnswers[0]==="My screen freezes but audio continues"){
+suggestions.push("Investigate graphics drivers, display connections, and GPU stability.");
+}
+
+if(userAnswers[0]==="My PC becomes extremely slow"){
+suggestions.push("Check CPU, memory, and disk usage in Windows Task Manager while the slowdown occurs.");
+}
+
+if(userAnswers[1]==="After using my PC for a while"){
+suggestions.push("Monitor CPU and GPU temperatures over time. Heat can sometimes cause performance problems.");
+}
+
+if(userAnswers[1]==="When opening programs"){
+suggestions.push("Check available memory, storage space, and whether other applications are using system resources.");
+}
+
+if(userAnswers[2]==="It doesn't recover until I restart"){
+suggestions.push("Check Windows Reliability Monitor and Event Viewer for errors around the time of the freeze.");
+}
+
+if(userAnswers[2]==="It happens repeatedly"){
+suggestions.push("Look for patterns involving specific games, applications, or system activity.");
+}
+
+if(userAnswers[3]==="Yes, almost everything"){
+suggestions.push("Investigate system-wide causes such as drivers, memory, storage, and Windows stability.");
+}
+
+if(userAnswers[3]==="No, only one game"){
+suggestions.push("Check that game's updates, installation files, and recommended system requirements.");
+}
+
+if(userAnswers[4]==="After a Windows update"){
+suggestions.push("Check Windows Update history for recent changes and known update issues.");
+}
+
+if(userAnswers[4]==="After a driver update"){
+suggestions.push("Check the hardware manufacturer's support information for known driver problems.");
+}
+
+if(userAnswers[4]==="After installing a program"){
+suggestions.push("Check whether the newly installed program runs background processes or conflicts with other software.");
+}
+
+if(suggestions.length===0){
+suggestions.push("Start by checking system resource usage, temperatures, available storage, and Windows error reports.");
+}
+
+resultElement.innerHTML=`
+<h2>Diagnosis Complete</h2>
+
+<p>Based on your answers, these are possible areas to investigate. They are not confirmed causes.</p>
+
+<ul>
+${suggestions.map(item=>`<li>${item}</li>`).join("")}
+</ul>
+
+<p style="margin-top:20px; color:#a8adb8;" >Your answers:</p>
+
+<ul>
+${userAnswers.map(item=>`<li>${item}</li>`).join("")}
+</ul>
+
+<button onclick="restartDiagnosis()">Run Diagnosis Again</button>
+`;
+}
+
+function restartDiagnosis(){
+currentQuestion=0;
+userAnswers=[];
+resultElement.classList.add("hidden");
+questionBox.classList.remove("hidden");
+showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense - FAQ</title>
+
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #17191e;
+color: #f4f5f7;
+}
+
+header {
+background: #20232a;
+padding: 20px 30px;
+color: #55d6a4;
+font-size: 24px;
+font-weight: bold;
+}
+
+main {
+max-width: 800px;
+margin: 50px auto;
+padding: 25px;
+}
+
+h1 {
+color: #55d6a4;
+}
+
+.faq-item {
+background: #22262e;
+border: 1px solid #30343d;
+border-radius: 10px;
+margin-top: 15px;
+overflow: hidden;
+}
+
+.question {
+width: 100%;
+padding: 20px;
+background: transparent;
+color: white;
+border: none;
+text-align: left;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.question:hover {
+color: #55d6a4;
+}
+
+.answer {
+display: none;
+padding: 0 20px 20px;
+color: #aaa;
+line-height: 1.7;
+}
+
+.faq-item.active .answer {
+display: block;
+}
+
+.back {
+display: inline-block;
+margin-top: 30px;
+color: #55d6a4;
+text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>GameSense</header>
+
+<main>
+
+<h1>Frequently Asked Questions</h1>
+
+<p>Find answers to common questions about GameSense.</p>
+
+<div class="faq-item">
+<button class="question"> What is GameSense?</button>
+<div class="answer">
+GameSense is a PC gaming troubleshooting platform
+designed to help users investigate common computer
+and gaming problems.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="question">Is GameSense free?</button>
+<div class="answer">
+The current prototype is free to explore.
+Future features and pricing have not been finalized.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="question">Can GameSense fix my PC automatically?</button>
+<div class="answer">
+Not currently. GameSense provides guided diagnostics
+and recommendations. It does not automatically
+change your computer settings.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="question">Does GameSense support NVIDIA and AMD?</button>
+<div class="answer">
+GameSense is being designed to support gaming PCs
+with NVIDIA, AMD, and Intel hardware.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="question">Can GameSense diagnose every PC problem?</button>
+<div class="answer">
+No. Its guided tools cover selected common problems.
+Some issues may require additional testing or
+professional assistance.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="question">Will GameSense become a Windows application?</button>
+<div class="answer">
+A Windows application is a possible future
+expansion of the project.
+</div>
+</div>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+</main>
+
+<script>
+document.querySelectorAll(".question").forEach(button => {
+button.addEventListener("click", () => {
+button.parentElement.classList.toggle("active");
+});
+});
+</script>
+
+</body>
+</html>

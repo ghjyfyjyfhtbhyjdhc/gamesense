@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | Ping Diagnosis</title>
+
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 22px 8%;
+border-bottom: 1px solid #30343d;
+}
+
+.logo {
+font-size: 25px;
+font-weight: bold;
+}
+
+.logo span {
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 65px auto;
+padding: 20px;
+}
+
+h1 {
+font-size: 34px;
+margin-bottom: 12px;
+}
+
+.description {
+color: #a8adb8;
+line-height: 1.6;
+margin-bottom: 30px;
+}
+
+.progress {
+height: 6px;
+background: #30343d;
+border-radius: 10px;
+margin-bottom: 30px;
+}
+
+.progress-bar {
+height: 6px;
+width: 0%;
+background: #55d6a4;
+border-radius: 10px;
+transition: .3s;
+}
+
+.question-box, .result {
+background: #22262e;
+border: 1px solid #353b46;
+padding: 28px;
+border-radius: 12px;
+}
+
+.question-box h2 {
+font-size: 21px;
+margin-bottom: 20px;
+}
+
+.answer {
+display: block;
+width: 100%;
+text-align: left;
+padding: 16px;
+margin-bottom: 12px;
+background: #292e38;
+border: 1px solid #414652;
+border-radius: 8px;
+color: white;
+cursor: pointer;
+font-size: 15px;
+}
+
+.answer:hover {
+border-color: #55d6a4;
+}
+
+.result {
+line-height: 1.7;
+}
+
+.result h2 {
+color: #55d6a4;
+margin-bottom: 15px;
+}
+
+.result ul {
+padding-left: 22px;
+margin-top: 12px;
+}
+
+button {
+padding: 12px 20px;
+background: #252932;
+border: 1px solid #414652;
+color: white;
+border-radius: 7px;
+cursor: pointer;
+margin-top: 20px;
+}
+
+button:hover {
+border-color: #55d6a4;
+}
+
+.hidden {
+display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Game<span>Sense</span></div>
+</header>
+
+<main>
+
+<h1>High Ping Diagnosis</h1>
+
+<p class="description">
+Answer these questions to help GameSense investigate your connection problems.
+</p>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="question-box" id="questionBox">
+<h2 id="question"></h2>
+<div id="answers"></div>
+</div>
+
+<div class="result hidden" id="result"></div>
+
+<button onclick="location.href='diagnose.html'">
+Back to Troubleshooting
+</button>
+
+</main>
+
+<script>
+
+const questions = [
+{
+question: "What happens when you experience lag?",
+answers: [
+"My ping suddenly spikes",
+"My ping stays high all the time",
+"I experience rubber-banding",
+"My game freezes or disconnects"
+]
+},
+{
+question: "How is your PC connected to the internet?",
+answers: [
+"Ethernet cable",
+"Wi-Fi",
+"Both, depending on the situation",
+"I'm not sure"
+]
+},
+{
+question: "Does this happen in multiple games?",
+answers: [
+"Yes, almost every game",
+"No, only one game",
+"Only certain games",
+"I'm not sure"
+]
+},
+{
+question: "When does your ping get worse?",
+answers: [
+"During busy hours",
+"When other people use the internet",
+"Randomly",
+"It is always high"
+]
+},
+{
+question: "Do you notice packet loss?",
+answers: [
+"Yes",
+"No",
+"Sometimes",
+"I haven't checked"
+]
+}
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const questionBox = document.getElementById("questionBox");
+const resultElement = document.getElementById("result");
+const progressElement = document.getElementById("progress");
+
+function showQuestion() {
+const item = questions[currentQuestion];
+
+questionElement.textContent =
+(currentQuestion + 1) + ". " + item.question;
+
+answersElement.innerHTML = "";
+
+item.answers.forEach(answer => {
+const button = document.createElement("button");
+
+button.className = "answer";
+button.textContent = answer;
+button.onclick = () => selectAnswer(answer);
+
+answersElement.appendChild(button);
+});
+
+progressElement.style.width =
+(currentQuestion / questions.length * 100) + "%";
+}
+
+function selectAnswer(answer) {
+userAnswers.push(answer);
+currentQuestion++;
+
+if (currentQuestion < questions.length) {
+showQuestion();
+} else {
+showResults();
+}
+}
+
+function showResults() {
+questionBox.classList.add("hidden");
+resultElement.classList.remove("hidden");
+
+progressElement.style.width = "100%";
+
+let suggestions = [];
+
+if (userAnswers[1] === "Wi-Fi") {
+suggestions.push(
+"Test your connection closer to your router. Wi-Fi interference or weak signal can affect latency."
+);
+}
+
+if (userAnswers[1] === "Ethernet cable") {
+suggestions.push(
+"Check that your Ethernet cable and network adapter are working correctly."
+);
+}
+
+if (userAnswers[2] === "No, only one game") {
+suggestions.push(
+"Check that game's server status and selected matchmaking region."
+);
+}
+
+if (userAnswers[2] === "Yes, almost every game") {
+suggestions.push(
+"Investigate your home network and internet connection because multiple games are affected."
+);
+}
+
+if (userAnswers[3] === "When other people use the internet") {
+suggestions.push(
+"Check whether other devices are using bandwidth through downloads or streaming."
+);
+}
+
+if (userAnswers[3] === "During busy hours") {
+suggestions.push(
+"Compare connection performance at different times to investigate possible network congestion."
+);
+}
+
+if (userAnswers[0] === "My ping suddenly spikes") {
+suggestions.push(
+"Monitor ping over time to identify when the spikes occur."
+);
+}
+
+if (userAnswers[0] === "I experience rubber-banding") {
+suggestions.push(
+"Check for packet loss and unstable latency, not just average ping."
+);
+}
+
+if (userAnswers[4] === "Yes" || userAnswers[4] === "Sometimes") {
+suggestions.push(
+"Packet loss can indicate an unstable connection. Compare results using another connection when possible."
+);
+}
+
+if (userAnswers[4] === "I haven't checked") {
+suggestions.push(
+"Run a connection test that reports packet loss and latency."
+);
+}
+
+if (suggestions.length === 0) {
+suggestions.push(
+"Compare your ping using different games, connection types, and times of day."
+);
+}
+
+resultElement.innerHTML = `
+<h2>Diagnosis Complete</h2>
+
+<p>
+Based on your answers, these are possible areas to investigate.
+They are not confirmed causes.
+</p>
+
+<ul>
+${suggestions.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<p style="margin-top:20px;color:#a8adb8;">
+Your answers:
+</p>
+
+<ul>
+${userAnswers.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<button onclick="restartDiagnosis()">
+Run Diagnosis Again
+</button>
+`;
+}
+
+function restartDiagnosis() {
+currentQuestion = 0;
+userAnswers = [];
+
+resultElement.classList.add("hidden");
+questionBox.classList.remove("hidden");
+
+showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

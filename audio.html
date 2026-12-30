@@ -1,0 +1,381 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | Audio Diagnosis</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 20px;
+border-bottom: 1px solid #30343d;
+}
+
+header h2 {
+margin: 0;
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 45px auto;
+padding: 20px;
+}
+
+h1 {
+font-size: 32px;
+}
+
+.subtitle {
+color: #aeb4c0;
+line-height: 1.6;
+}
+
+.progress-container {
+height: 7px;
+background: #30343d;
+border-radius: 10px;
+margin: 30px 0;
+}
+
+#progress {
+height: 7px;
+width: 0%;
+background: #55d6a4;
+border-radius: 10px;
+transition: width 0.3s;
+}
+
+.question {
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 20px;
+}
+
+.question h3 {
+margin-top: 0;
+}
+
+.answers {
+display: grid;
+gap: 12px;
+margin-top: 20px;
+}
+
+button {
+background: #2b303a;
+color: #f4f5f7;
+border: 1px solid #3b414d;
+padding: 15px;
+border-radius: 8px;
+cursor: pointer;
+font-size: 15px;
+text-align: left;
+transition: 0.2s;
+}
+
+button:hover {
+border-color: #55d6a4;
+background: #303842;
+}
+
+#result {
+display: none;
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 25px;
+line-height: 1.7;
+}
+
+#result h2 {
+color: #55d6a4;
+}
+
+#result li {
+margin-bottom: 12px;
+}
+
+.back-button {
+display: inline-block;
+margin-top: 25px;
+color: #55d6a4;
+text-decoration: none;
+}
+
+.back-button:hover {
+text-decoration: underline;
+}
+
+.restart {
+background: #55d6a4;
+color: #17191e;
+font-weight: bold;
+border: none;
+text-align: center;
+margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>GameSense</h2>
+</header>
+
+<main>
+
+<h1>Audio Problems</h1>
+
+<p class="subtitle">
+Answer a few questions to help identify possible problems
+with your headset, microphone, or PC audio.
+</p>
+
+<div class="progress-container">
+<div id="progress"></div>
+</div>
+
+<div id="diagnosis">
+
+<div class="question">
+<h3 id="questionText"></h3>
+<div class="answers" id="answers"></div>
+</div>
+
+</div>
+
+<div id="result"></div>
+
+<a class="back-button" href="diagnose.html">
+← Back to Troubleshooting
+</a>
+
+</main>
+
+<script>
+const questions = [
+{
+question: "What's not working correctly?",
+answers: [
+"Game audio",
+"Microphone",
+"Headset or speakers",
+"Both audio and microphone",
+"Audio keeps cutting out"
+]
+},
+{
+question: "How is your audio device connected?",
+answers: [
+"USB",
+"3.5mm audio jack",
+"Bluetooth",
+"Wireless USB adapter",
+"I'm not sure"
+]
+},
+{
+question: "When does the problem happen?",
+answers: [
+"All the time",
+"Only in one game",
+"Randomly",
+"After a Windows or driver update",
+"When I join voice chat"
+]
+},
+{
+question: "Can other apps play audio or use your microphone?",
+answers: [
+"Yes, other apps work",
+"No, nothing works",
+"Sometimes",
+"I haven't tested"
+]
+},
+{
+question: "Does Windows recognize your audio device?",
+answers: [
+"Yes",
+"No",
+"It appears sometimes",
+"I don't know"
+]
+}
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+function showQuestion() {
+const question = questions[currentQuestion];
+
+document.getElementById("questionText").textContent =
+question.question;
+
+document.getElementById("answers").innerHTML = "";
+
+question.answers.forEach(answer => {
+const button = document.createElement("button");
+
+button.textContent = answer;
+
+button.onclick = () => {
+userAnswers.push(answer);
+currentQuestion++;
+
+document.getElementById("progress").style.width =
+(currentQuestion / questions.length * 100) + "%";
+
+if (currentQuestion < questions.length) {
+showQuestion();
+} else {
+showResult();
+}
+};
+
+document.getElementById("answers").appendChild(button);
+});
+}
+
+function showResult() {
+document.getElementById("diagnosis").style.display = "none";
+
+const result = document.getElementById("result");
+result.style.display = "block";
+
+let suggestions = [];
+
+const problem = userAnswers[0];
+const connection = userAnswers[1];
+const timing = userAnswers[2];
+const otherApps = userAnswers[3];
+const recognized = userAnswers[4];
+
+if (recognized === "No" || recognized === "It appears sometimes") {
+suggestions.push(
+"Check that the device is connected properly. Try another USB port or audio jack if available."
+);
+
+suggestions.push(
+"Open Windows Settings → System → Sound and check whether your device appears."
+);
+}
+
+if (otherApps === "Yes, other apps work") {
+suggestions.push(
+"Check the game's audio settings and make sure the correct output or input device is selected."
+);
+
+suggestions.push(
+"Open Windows Volume Mixer and check whether the game is muted or using a different output device."
+);
+}
+
+if (problem === "Microphone" || problem === "Both audio and microphone") {
+suggestions.push(
+"Check Windows Settings → Privacy & security → Microphone and make sure microphone access is enabled for the apps you use."
+);
+
+suggestions.push(
+"Check Windows Settings → System → Sound → Input and select the correct microphone."
+);
+}
+
+if (problem === "Audio keeps cutting out") {
+suggestions.push(
+"Check your headset connection, wireless signal, or battery level."
+);
+
+suggestions.push(
+"Test the headset in another app to see whether the problem happens outside your game."
+);
+}
+
+if (connection === "Bluetooth") {
+suggestions.push(
+"Check that your Bluetooth device is connected and fully charged. If needed, disconnect and reconnect it through Windows Bluetooth settings."
+);
+}
+
+if (timing === "After a Windows or driver update") {
+suggestions.push(
+"Check Windows Update for additional updates and look for an official audio driver update from your PC or device manufacturer."
+);
+}
+
+if (timing === "Only in one game" || timing === "When I join voice chat") {
+suggestions.push(
+"Check the game's voice chat settings, selected microphone, and selected audio output."
+);
+}
+
+if (suggestions.length === 0) {
+suggestions.push(
+"Restart your PC and test the audio device again."
+);
+
+suggestions.push(
+"Check Windows Sound settings to confirm the correct input and output devices are selected."
+);
+}
+
+result.innerHTML = `
+<h2>Diagnosis Complete</h2>
+
+<p>
+Based on your answers, these are possible causes
+and troubleshooting steps. They are not confirmed diagnoses.
+</p>
+
+<h3>Recommended Steps</h3>
+
+<ul>
+${suggestions.map(item => `<li>${item}</li>`).join("")}
+</ul>
+
+<h3>Your Answers</h3>
+
+<ul>
+${questions.map((q, i) =>
+`<li><strong>${q.question}</strong><br>${userAnswers[i]}</li>`
+).join("")}
+</ul>
+
+<button class="restart" onclick="restartDiagnosis()">
+Run Diagnosis Again
+</button>
+`;
+}
+
+function restartDiagnosis() {
+currentQuestion = 0;
+userAnswers = [];
+
+document.getElementById("diagnosis").style.display = "block";
+document.getElementById("result").style.display = "none";
+document.getElementById("progress").style.width = "0%";
+
+showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Profile Scanner | GameSense</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 20px;
+border-bottom: 1px solid #30343d;
+}
+
+.navbar {
+max-width: 850px;
+margin: auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo {
+color: #55d6a4;
+font-size: 24px;
+font-weight: bold;
+text-decoration: none;
+}
+
+nav a {
+color: #c5c9d1;
+text-decoration: none;
+margin-left: 15px;
+font-size: 14px;
+}
+
+nav a:hover {
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 40px auto;
+padding: 0 20px;
+}
+
+h1 {
+font-size: 34px;
+margin-bottom: 10px;
+}
+
+.description {
+color: #aeb4bf;
+line-height: 1.6;
+margin-bottom: 30px;
+}
+
+.form-box {
+background: #22262e;
+border: 1px solid #30343d;
+border-radius: 12px;
+padding: 25px;
+}
+
+.form-group {
+margin-bottom: 22px;
+}
+
+label {
+display: block;
+font-weight: bold;
+margin-bottom: 9px;
+}
+
+input, select {
+width: 100%;
+padding: 13px;
+background: #17191e;
+border: 1px solid #3a404b;
+border-radius: 7px;
+color: white;
+font-size: 15px;
+}
+
+input:focus, select:focus {
+outline: none;
+border-color: #55d6a4;
+}
+
+.help {
+color: #858d99;
+font-size: 12px;
+margin-top: 6px;
+}
+
+button {
+width: 100%;
+padding: 14px;
+border: none;
+border-radius: 7px;
+background: #55d6a4;
+color: #111;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+}
+
+button:hover {
+background: #43bd91;
+}
+
+.secondary-button {
+margin-top: 12px;
+background: #343a45;
+color: white;
+}
+
+.secondary-button:hover {
+background: #454d5a;
+}
+
+#results {
+display: none;
+margin-top: 25px;
+}
+
+.result-box {
+background: #22262e;
+border: 1px solid #30343d;
+border-radius: 12px;
+padding: 23px;
+margin-bottom: 18px;
+}
+
+.result-box h2 {
+color: #55d6a4;
+margin-top: 0;
+}
+
+.result-box h3 {
+color: #55d6a4;
+margin-bottom: 7px;
+}
+
+.result-box p, .result-box li {
+color: #c5c9d1;
+line-height: 1.6;
+}
+
+.result-box ul {
+padding-left: 20px;
+}
+
+.notice {
+background: #1d3430;
+border-left: 4px solid #55d6a4;
+padding: 12px;
+border-radius: 5px;
+color: #d5eee5;
+font-size: 13px;
+line-height: 1.5;
+}
+
+footer {
+margin-top: 50px;
+padding: 25px;
+border-top: 1px solid #30343d;
+text-align: center;
+color: #858d99;
+}
+
+@media (max-width: 600px) {
+h1 {
+font-size: 28px;
+}
+
+.form-box {
+padding: 18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+<a href="index.html" class="logo">GameSense</a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="diagnose.html">Diagnose</a>
+<a href="pc-guide.html">PC Guides</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<h1>PC Profile Scanner</h1>
+
+<p class="description">
+Tell GameSense about your computer.
+We'll create a basic hardware profile and provide
+recommendations based on the information you enter.
+</p>
+
+<div class="form-box">
+
+<form id="scannerForm">
+
+<div class="form-group">
+<label for="cpu">Processor (CPU)</label>
+<input
+type="text"
+id="cpu"
+placeholder="Example: Ryzen 5 5600X"
+required
+>
+</div>
+
+<div class="form-group">
+<label for="gpu">Graphics Card (GPU)</label>
+<input
+type="text"
+id="gpu"
+placeholder="Example: RTX 3060"
+required
+>
+</div>
+
+<div class="form-group">
+<label for="ram">RAM</label>
+<select id="ram" required>
+<option value="">Select your RAM</option>
+<option value="4">4 GB</option>
+<option value="8">8 GB</option>
+<option value="16">16 GB</option>
+<option value="32">32 GB</option>
+<option value="64">64 GB</option>
+<option value="128">128 GB or more</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="storage">Storage Type</label>
+<select id="storage" required>
+<option value="">Select your storage</option>
+<option value="HDD">Hard Drive (HDD)</option>
+<option value="SATA SSD">SATA SSD</option>
+<option value="NVMe SSD">NVMe SSD</option>
+<option value="Unknown">I don't know</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="windows">Windows Version</label>
+<select id="windows" required>
+<option value="">Select Windows version</option>
+<option value="Windows 11">Windows 11</option>
+<option value="Windows 10">Windows 10</option>
+<option value="Other">Other / Not sure</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="goal">What do you mainly use your PC for?</label>
+<select id="goal" required>
+<option value="">Select your main goal</option>
+<option value="Gaming">Gaming</option>
+<option value="Streaming">Gaming and streaming</option>
+<option value="Editing">Video editing</option>
+<option value="General">Everyday use</option>
+</select>
+</div>
+
+<button type="submit">Analyze My PC</button>
+
+</form>
+
+</div>
+
+<div id="results">
+
+<div class="result-box">
+<h2>Your PC Profile</h2>
+<div id="profile"></div>
+</div>
+
+<div class="result-box">
+<h2>Hardware Recommendations</h2>
+<div id="recommendations"></div>
+</div>
+
+<div class="result-box">
+<h2>Important Information</h2>
+
+<div class="notice">
+These recommendations are based on the information
+you entered. GameSense does not currently run
+hardware benchmarks or automatically detect
+component performance.
+</div>
+</div>
+
+<button class="secondary-button" onclick="resetScanner()">
+Scan Another PC
+</button>
+
+</div>
+
+</main>
+
+<footer>
+GameSense — Understand Your PC. Improve Your Game.
+</footer>
+
+<script>
+
+const form = document.getElementById("scannerForm");
+
+form.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const cpu = document.getElementById("cpu").value.trim();
+const gpu = document.getElementById("gpu").value.trim();
+const ram = Number(document.getElementById("ram").value);
+const storage = document.getElementById("storage").value;
+const windows = document.getElementById("windows").value;
+const goal = document.getElementById("goal").value;
+
+let recommendations = [];
+
+// RAM recommendations
+
+if (ram <= 8) {
+recommendations.push(
+"Your system has 8 GB of RAM or less. Some modern games and multitasking workloads may benefit from more memory. Check your motherboard's supported memory before considering an upgrade."
+);
+} else if (ram === 16) {
+recommendations.push(
+"16 GB of RAM is a common starting point for gaming. Monitor memory usage to see whether your games need more."
+);
+} else {
+recommendations.push(
+"Your reported RAM capacity is 32 GB or more. Check actual memory usage before deciding whether additional RAM would help."
+);
+}
+
+// Storage recommendations
+
+if (storage === "HDD") {
+recommendations.push(
+"You use a hard drive. An SSD can improve Windows startup and game loading times, although it does not automatically increase FPS."
+);
+} else if (storage === "SATA SSD") {
+recommendations.push(
+"You use a SATA SSD. This is solid-state storage and can provide faster loading than a traditional hard drive."
+);
+} else if (storage === "NVMe SSD") {
+recommendations.push(
+"You use an NVMe SSD. Check available storage space and drive health to help maintain reliable performance."
+);
+} else {
+recommendations.push(
+"Your storage type is unknown. Check Windows Settings or Task Manager to identify your drive."
+);
+}
+
+// Windows recommendations
+
+if (windows === "Windows 10") {
+recommendations.push(
+"Windows 10 reached the end of standard support on October 14, 2025. Check whether your PC supports Windows 11 or whether another supported option is appropriate."
+);
+} else if (windows === "Windows 11") {
+recommendations.push(
+"Keep Windows updated and review Game Mode, startup apps, and graphics driver updates when troubleshooting gaming problems."
+);
+} else {
+recommendations.push(
+"Identify your operating system and check that it receives security updates."
+);
+}
+
+// Goal recommendations
+
+if (goal === "Gaming") {
+recommendations.push(
+"For gaming, monitor FPS, temperatures, and resource usage while playing. These measurements can help identify performance limitations."
+);
+}
+
+if (goal === "Streaming") {
+recommendations.push(
+"For streaming and gaming together, monitor CPU, GPU, and RAM usage during a stream. Your encoder settings can also affect performance."
+);
+}
+
+if (goal === "Editing") {
+recommendations.push(
+"For video editing, consider your editing software's hardware requirements and monitor RAM, GPU, and storage usage during projects."
+);
+}
+
+if (goal === "General") {
+recommendations.push(
+"For everyday use, keep Windows updated, maintain available storage space, and review unnecessary startup applications."
+);
+}
+
+// Display profile
+
+document.getElementById("profile").innerHTML = `
+<p><strong>CPU:</strong> ${escapeHTML(cpu)}</p>
+<p><strong>GPU:</strong> ${escapeHTML(gpu)}</p>
+<p><strong>RAM:</strong> ${ram} GB</p>
+<p><strong>Storage:</strong> ${escapeHTML(storage)}</p>
+<p><strong>Operating System:</strong> ${escapeHTML(windows)}</p>
+<p><strong>Main Goal:</strong> ${escapeHTML(goal)}</p>
+`;
+
+// Display recommendations
+
+const recommendationArea =
+document.getElementById("recommendations");
+
+recommendationArea.innerHTML = "";
+
+recommendations.forEach(function(item) {
+
+const paragraph = document.createElement("p");
+paragraph.textContent = "• " + item;
+
+recommendationArea. appendChild(paragraph);
+
+});
+
+document.getElementById("results").style.display = "block";
+
+document.getElementById("results").scrollIntoView({
+behavior: "smooth"
+});
+
+});
+
+function escapeHTML(value) {
+return value.replace(/[&<>"']/g, function(character) {
+return {
+"&": "&amp;",
+"<": "&lt;",
+">": "&gt;",
+'"': "&quot;",
+"'": "&#39;"
+}[character];
+});
+}
+
+function resetScanner() {
+
+document.getElementById("scannerForm").reset();
+
+document.getElementById("results").style.display = "none";
+
+window.scrollTo({
+top: 0,
+behavior: "smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>

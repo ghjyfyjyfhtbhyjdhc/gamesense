@@ -1,0 +1,468 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameSense | PC Optimization</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #17191e;
+color: #f4f5f7;
+font-family: Arial, sans-serif;
+}
+
+header {
+background: #20232a;
+padding: 20px;
+border-bottom: 1px solid #30343d;
+}
+
+header h2 {
+margin: 0;
+color: #55d6a4;
+}
+
+main {
+max-width: 750px;
+margin: 45px auto;
+padding: 20px;
+}
+
+h1 {
+font-size: 32px;
+}
+
+.subtitle {
+color: #aeb4c0;
+line-height: 1.6;
+}
+
+.progress-container {
+height: 7px;
+background: #30343d;
+border-radius: 10px;
+margin: 30px 0;
+}
+
+#progress {
+height: 7px;
+width: 0%;
+background: #55d6a4;
+border-radius: 10px;
+transition: width 0.3s;
+}
+
+.question {
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 20px;
+}
+
+.answers {
+display: grid;
+gap: 12px;
+margin-top: 20px;
+}
+
+button {
+background: #2b303a;
+color: #f4f5f7;
+border: 1px solid #3b414d;
+padding: 15px;
+border-radius: 8px;
+cursor: pointer;
+font-size: 15px;
+text-align: left;
+transition: 0.2s;
+}
+
+button:hover {
+border-color: #55d6a4;
+background: #303842;
+}
+
+#result {
+display: none;
+background: #22262e;
+padding: 25px;
+border-radius: 12px;
+margin-top: 25px;
+line-height: 1.7;
+}
+
+#result h2 {
+color: #55d6a4;
+}
+
+#result li {
+margin-bottom: 15px;
+}
+
+.back-button {
+display: inline-block;
+margin-top: 25px;
+color: #55d6a4;
+text-decoration: none;
+}
+
+.restart {
+background: #55d6a4;
+color: #17191e;
+font-weight: bold;
+border: none;
+text-align: center;
+margin-top: 15px;
+}
+
+.tip {
+background: #1d3430;
+border-left: 4px solid #55d6a4;
+padding: 15px;
+border-radius: 6px;
+margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>GameSense</h2>
+</header>
+
+<main>
+
+<h1>PC Optimization</h1>
+
+<p class="subtitle">
+Find opportunities to improve your PC's gaming performance.
+Answer these questions to receive recommendations based on
+your setup and usage.
+</p>
+
+<div class="progress-container">
+<div id="progress"></div>
+</div>
+
+<div id="diagnosis">
+<div class="question">
+<h3 id="questionText"></h3>
+<div class="answers" id="answers"></div>
+</div>
+</div>
+
+<div id="result"></div>
+
+<a class="back-button" href="index.html">
+← Back to Home
+</a>
+
+</main>
+
+<script>
+
+const questions = [
+{
+question: "What do you mainly use your PC for?",
+answers: [
+"Competitive gaming",
+"Casual gaming",
+"Gaming and streaming",
+"Gaming and everyday tasks",
+"A little bit of everything"
+]
+},
+{
+question: "What is your biggest performance problem?",
+answers: [
+"Low FPS",
+"FPS drops and stuttering",
+"Long loading times",
+"High CPU or GPU usage",
+"Slow startup",
+"No major problems"
+]
+},
+{
+question: "How much RAM does your PC have?",
+answers: [
+"4GB",
+"8GB",
+"16GB",
+"32GB",
+"64GB or more",
+"I don't know"
+]
+},
+{
+question: "How much free storage space do you have?",
+answers: [
+"Less than 10GB",
+"10GB–30GB",
+"30GB–100GB",
+"More than 100GB",
+"I don't know"
+]
+},
+{
+question: "How often do you update your graphics drivers?",
+answers: [
+"Whenever updates are available",
+"Every few months",
+"Rarely",
+"Never",
+"I don't know"
+]
+},
+{
+question: "What happens when you play games?",
+answers: [
+"Everything runs smoothly",
+"Performance gets worse over time",
+"My PC gets unusually hot",
+"Other programs slow down",
+"Games take a long time to load"
+]
+}
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+function showQuestion() {
+
+const question = questions[currentQuestion];
+
+document.getElementById("questionText").textContent =
+question.question;
+
+document.getElementById("answers").innerHTML = "";
+
+question.answers.forEach(answer => {
+
+const button = document.createElement("button");
+
+button.textContent = answer;
+
+button.onclick = () => {
+
+userAnswers.push(answer);
+currentQuestion++;
+
+document.getElementById("progress").style.width =
+(currentQuestion / questions.length * 100) + "%";
+
+if (currentQuestion < questions.length) {
+showQuestion();
+} else {
+showResult();
+}
+
+};
+
+document.getElementById("answers").appendChild(button);
+
+});
+
+}
+
+function showResult() {
+
+document.getElementById("diagnosis").style.display = "none";
+
+const result = document.getElementById("result");
+
+result.style.display = "block";
+
+const usage = userAnswers[0];
+const problem = userAnswers[1];
+const ram = userAnswers[2];
+const storage = userAnswers[3];
+const drivers = userAnswers[4];
+const gaming = userAnswers[5];
+
+let recommendations = [];
+
+if (problem === "Low FPS" ||
+problem === "FPS drops and stuttering") {
+
+recommendations.push({
+title: "Review Game Graphics Settings",
+description:
+"Lower demanding graphics settings such as shadows and reflections. Test changes one at a time to see which settings affect performance."
+});
+
+recommendations.push({
+title: "Check Background Programs",
+description:
+"Open Task Manager and review which applications are using CPU, memory, and GPU resources while gaming."
+});
+
+}
+
+if (problem === "Long loading times" ||
+gaming === "Games take a long time to load") {
+
+recommendations.push({
+title: "Check Your Storage",
+description:
+"Make sure your main drive has enough free space. If your game is installed on a hard drive, an SSD may offer faster loading."
+});
+
+}
+
+if (problem === "Slow startup") {
+
+recommendations.push({
+title: "Review Startup Applications",
+description:
+"Open Task Manager → Startup Apps. Review applications that launch when Windows starts and disable only programs you recognize and do not need at startup."
+});
+
+}
+
+if (ram === "4GB" || ram === "8GB") {
+
+recommendations.push({
+title: "Review Memory Usage",
+description:
+"Check Task Manager → Performance → Memory to see how much RAM your games and other applications are using."
+});
+
+}
+
+if (storage === "Less than 10GB" ||
+storage === "10GB–30GB") {
+
+recommendations.push({
+title: "Free Up Storage Space",
+description:
+"Review temporary files and applications you no longer use. Windows Storage settings can help identify what is taking up space."
+});
+
+}
+
+if (drivers === "Rarely" ||
+drivers === "Never" ||
+drivers === "I don't know") {
+
+recommendations.push({
+title: "Check Graphics Driver Updates",
+description:
+"Check the official NVIDIA, AMD, or Intel website for drivers that support your graphics hardware."
+});
+
+}
+
+if (gaming === "Performance gets worse over time" ||
+gaming === "My PC gets unusually hot") {
+
+recommendations.push({
+title: "Review Cooling and Temperatures",
+description:
+"Check that air vents are unobstructed and monitor CPU and GPU temperatures using reputable hardware monitoring software."
+});
+
+}
+
+if (gaming === "Other programs slow down") {
+
+recommendations.push({
+title: "Review Resource Usage",
+description:
+"Use Task Manager to identify applications consuming unusually high CPU, memory, or disk resources."
+});
+
+}
+
+if (usage === "Gaming and streaming") {
+
+recommendations.push({
+title: "Review Streaming Settings",
+description:
+"Check your streaming software's encoder settings. Hardware encoding may reduce CPU workload when supported by your graphics card."
+});
+
+}
+
+if (recommendations.length === 0) {
+
+recommendations.push({
+title: "Maintain Your PC",
+description:
+"Keep Windows and supported drivers updated, maintain available storage space, and review background applications periodically."
+});
+
+}
+
+result.innerHTML = `
+
+<h2>Your Optimization Results</h2>
+
+<p>
+Based on your answers, GameSense found these areas
+worth reviewing.
+</p>
+
+<h3>Recommended Improvements</h3>
+
+${recommendations.map((item, index) => `
+<div class="question">
+<h3>${index + 1}. ${item.title}</h3>
+<p>${item.description}</p>
+</div>
+`).join("")}
+
+<div class="tip">
+<strong>Important:</strong>
+These are recommendations, not guaranteed performance
+improvements. Avoid unknown optimization scripts,
+disabling Windows security features, or changing
+advanced system settings without understanding them.
+</div>
+
+<h3>Your PC Profile Answers</h3>
+
+<ul>
+${questions.map((q, i) => `
+<li>
+<strong>${q.question}</strong><br>
+${userAnswers[i]}
+</li>
+`).join("")}
+</ul>
+
+<button class="restart" onclick="restartDiagnosis()">
+Run Optimization Again
+</button>
+
+`;
+
+}
+
+function restartDiagnosis() {
+
+currentQuestion = 0;
+userAnswers = [];
+
+document.getElementById("diagnosis").style.display = "block";
+document.getElementById("result").style.display = "none";
+document.getElementById("progress").style.width = "0%";
+
+showQuestion();
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
