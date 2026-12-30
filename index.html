@@ -1,4 +1,4 @@
-<! DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -85,6 +85,24 @@ font-weight: bold;
 background: #45c98a;
 }
 
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.button.premium-button {
+    background: transparent;
+    color: #65e6a5;
+    border: 1px solid #65e6a5;
+}
+
+.button.premium-button:hover {
+    background: rgba(101, 230, 165, 0.12);
+}
+
 .section {
 padding: 55px 8%;
 }
@@ -166,20 +184,66 @@ font-size: 34px;
 }
 }
 </style>
+
+<style>
+/* GameSense shared navigation */
+.gs-site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 16px clamp(18px, 5vw, 64px);
+    background: #171c23;
+    border-bottom: 1px solid #303b48;
+}
+.gs-site-header .gs-logo {
+    color: #65e6a5;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.gs-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+.gs-nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 0;
+}
+.gs-nav a:hover,
+.gs-nav a[aria-current="page"] {
+    color: #65e6a5;
+}
+.gs-nav a[aria-current="page"] {
+    font-weight: 700;
+}
+@media (max-width: 700px) {
+    .gs-site-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .gs-nav {
+        justify-content: center;
+        gap: 8px 14px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
+<header class="gs-site-header">
 <div class="logo">GameSense</div>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="diagnose.html">Diagnose</a>
-<a href="optimize.html">Optimize< /a>
-<a href="compatibility.html">Compatibility</a>
-<a href="pc-scanner.html">PC Scanner</a>
-</nav>
+<nav class="gs-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="diagnose.html">Diagnose</a><a href="optimize.html">Optimize</a><a href="compatibility.html">Compatibility</a><a href="pc-scanner.html">PC Scanner</a><a href="premium.html">Premium</a></nav>
 </header>
 
 <section class="hero">
@@ -191,7 +255,10 @@ and discover ways to improve your gaming experience
 with GameSense.
 </p>
 
+<div class="hero-actions">
 <a href="diagnose.html" class="button">Start Diagnosing</a>
+<a href="premium.html" class="button premium-button">Explore Premium →</a>
+</div>
 </section>
 
 <section class="section">
@@ -263,6 +330,15 @@ Learn about Windows settings and
 common PC troubleshooting steps.
 </p>
 <a href="windows-guide.html">Read Windows Guide →</a>
+</div>
+
+<div class="card">
+<h3>GameSense Premium</h3>
+<p>
+Explore the Premium preview for more detailed,
+hardware-based optimization recommendations.
+</p>
+<a href="premium.html">Explore Premium →</a>
 </div>
 
 </div>
