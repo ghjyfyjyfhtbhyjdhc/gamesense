@@ -4,408 +4,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GameSense | Account</title>
-
 <style>
-* {
-box-sizing: border-box;
-}
-
-body {
-margin: 0;
-background: #0b0e11;
-color: #f1f5f9;
-font-family: Arial, sans-serif;
-}
-
-header {
-padding: 20px 7%;
-background: #111820;
-border-bottom: 1px solid #263238;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-
-.logo {
-color: #39e879;
-font-size: 25px;
-font-weight: bold;
-}
-
-nav a {
-color: #ddd;
-text-decoration: none;
-margin-left: 18px;
-font-size: 14px;
-}
-
-nav a:hover {
-color: #39e879;
-}
-
-main {
-max-width: 440px;
-margin: 65px auto;
-padding: 20px;
-}
-
-.card {
-background: #141b22;
-border: 1px solid #26343b;
-border-radius: 14px;
-padding: 30px;
-}
-
-h1 {
-text-align: center;
-margin-top: 0;
-}
-
-.subtitle {
-text-align: center;
-color: #9caab5;
-font-size: 14px;
-margin-bottom: 25px;
-}
-
-label {
-display: block;
-margin: 17px 0 8px;
-font-size: 14px;
-}
-
-input {
-width: 100%;
-padding: 13px;
-background: #0b1117;
-border: 1px solid #34434d;
-border-radius: 7px;
-color: white;
-outline: none;
-}
-
-input:focus {
-border-color: #39e879;
-}
-
-button {
-width: 100%;
-padding: 13px;
-margin-top: 20px;
-background: #39e879;
-color: #07130b;
-border: none;
-border-radius: 7px;
-font-weight: bold;
-cursor: pointer;
-}
-
-button:hover {
-background: #23c965;
-}
-
-.secondary {
-background: #26343b;
-color: white;
-}
-
-.switch {
-text-align: center;
-margin-top: 22px;
-color: #aab5bd;
-font-size: 14px;
-}
-
-.switch button {
-width: auto;
-margin: 0;
-padding: 0;
-background: none;
-color: #39e879;
-}
-
-#message {
-margin-top: 18px;
-text-align: center;
-font-size: 14px;
-line-height: 1.5;
-}
-
-#dashboard {
-display: none;
-}
-
-.info {
-background: #0b1117;
-padding: 15px;
-border-radius: 8px;
-margin-top: 20px;
-line-height: 1.8;
-overflow-wrap: anywhere;
-}
-
-@media(max-width: 500px) {
-header {
-padding: 17px;
-}
-
-nav a {
-margin-left: 8px;
-font-size: 12px;
-}
-
-main {
-margin-top: 35px;
-}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e11;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:20px 7%;background:#111820;border-bottom:1px solid #263238;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#39e879;font-size:25px;font-weight:bold}
+nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:#39e879}
+main{max-width:440px;margin:65px auto;padding:20px}
+.card{background:#141b22;border:1px solid #26343b;border-radius:14px;padding:30px}
+h1{text-align:center;margin-top:0}
+.subtitle{text-align:center;color:#9caab5;font-size:14px;margin-bottom:25px}
+label{display:block;margin:17px 0 8px;font-size:14px}
+input{width:100%;padding:13px;background:#0b1117;border:1px solid #34434d;border-radius:7px;color:white;outline:none}
+input:focus{border-color:#39e879}
+button{width:100%;padding:13px;margin-top:20px;background:#39e879;color:#07130b;border:none;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{background:#23c965}
+.secondary{background:#26343b;color:white}
+.switch{text-align:center;margin-top:22px;color:#aab5bd;font-size:14px}
+.switch button{width:auto;margin:0;padding:0;background:none;color:#39e879}
+#message{margin-top:18px;text-align:center;font-size:14px;line-height:1.5}
+#dashboard{display:none}
+.info{background:#0b1117;padding:15px;border-radius:8px;margin-top:20px;line-height:1.8;overflow-wrap:anywhere}
+.hidden{display:none!important}
+@media(max-width:500px){header{padding:17px}nav a{margin-left:8px;font-size:12px}main{margin-top:35px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">GameSense</div>
-
 <nav>
 <a href="index.html">Home</a>
 <a href="diagnose.html">Diagnose</a>
 <a href="premium.html">Premium</a>
 </nav>
 </header>
-
 <main>
 <section class="card" id="authCard">
-
-<h1 id="heading">Welcome Back</h1>
-
-<p class="subtitle" id="subtitle">
-Sign in to your GameSense account.
-</p>
-
-<form id="accountForm">
-
-<div id="nameField" style="display:none">
-<label for="email">Email address</label>
-<input
-id="email"
-type="email"
-autocomplete="email"
-required
->
-</div>
-
-<div id="loginEmailField">
+<div id="loginPanel">
+<h1>Welcome Back</h1>
+<p class="subtitle">Sign in to your GameSense account.</p>
+<form id="loginForm">
 <label for="loginEmail">Email address</label>
-<input
-id="loginEmail"
-type="email"
-autocomplete="email"
-required
->
-</div>
+<input id="loginEmail" type="email" autocomplete="email" required>
+Password
 
-<label for="password">Password</label>
-<input
-id="password"
-type="password"
-minlength="12"
-maxlength="128"
-autocomplete="current-password"
-required
->
-
-<button type="submit" id="submitButton">
 Sign In
-</button>
+
 </form>
-
 <div class="switch">
-<span id="switchText">Don't have an account?</span>
-<button type="button" id="switchButton">
-Create Account
-</button>
+Don't have an account?
+<button type="button" id="showRegister">Create Account</button>
 </div>
+</div>
+<div id="registerPanel" class="hidden">
+<h1>Create Account</h1>
+<p class="subtitle">Join GameSense and manage your PC profiles.</p>
+<form id="registerForm">
+<label for="registerEmail">Email address</label>
+<input id="registerEmail" type="email" autocomplete="email" required>
+Password
 
+Create Account
+
+</form>
+<div class="switch">
+Already have an account?
+<button type="button" id="showLogin">Sign In</button>
+</div>
+</div>
 <div id="message" role="status"></div>
 </section>
-
 <section class="card" id="dashboard">
-
 <h1>Your Account</h1>
-
 <p class="subtitle">Welcome to GameSense.</p>
-
 <div class="info">
-<strong>Email:</strong>
-<span id="accountEmail"></span>
+<strong>Email:</strong> <span id="accountEmail"></span>
 <br>
-<strong>Premium:</strong>
-<span id="premiumStatus">Checking...</span>
+<strong>Premium:</strong> <span id="premiumStatus">Checking...</span>
 </div>
-
-<button id="logoutButton" class="secondary">
 Sign Out
-</button>
 
 <div id="dashboardMessage"></div>
 </section>
 </main>
-
 <script>
 const API = "https://gamesense-payments.seanlewisgrad.workers.dev";
 
-let registering = false;
-
-const form = document.getElementById("accountForm");
+const loginPanel = document.getElementById("loginPanel");
+const registerPanel = document.getElementById("registerPanel");
 const message = document.getElementById("message");
 
 function showMessage(text, error = false) {
-message.textContent = text;
-message.style.color = error ? "#ff7777" : "#39e879";
+    message.textContent = text;
+    message.style.color = error ? "#ff7777" : "#39e879";
 }
 
-function setMode(createAccount) {
-registering = createAccount;
+document.getElementById("showRegister").addEventListener("click", () => {
+    loginPanel.classList.add("hidden");
+    registerPanel.classList.remove("hidden");
+    showMessage("");
+});
 
-document.getElementById("heading").textContent =
-createAccount ? "Create Account" : "Welcome Back";
+document.getElementById("showLogin").addEventListener("click", () => {
+    registerPanel.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+    showMessage("");
+});
 
-document.getElementById("subtitle").textContent =
-createAccount
-? "Create your GameSense account."
-: "Sign in to your GameSense account.";
+async function sendAuth(endpoint, email, password, button) {
+    button.disabled = true;
+    button.textContent = "Please wait...";
+    showMessage("Connecting to GameSense...");
 
-document.getElementById("nameField").style.display = "none";
-document.getElementById("loginEmailField").style.display = "block";
+    try {
+        const response = await fetch(API + endpoint, {
+            method: "POST",
+            credentials: "include",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email, password})
+        });
 
-document.getElementById("loginEmail").required = true;
+        const data = await response.json();
 
-document.getElementById("password").autocomplete =
-createAccount ? "new-password" : "current-password";
+        if (!response.ok) {
+            showMessage(data.error || "Something went wrong.", true);
+            return;
+        }
 
-document.getElementById("submitButton").textContent =
-createAccount ? "Create Account" : "Sign In";
+        showMessage("Success!");
 
-document.getElementById("switchText").textContent =
-createAccount
-? "Already have an account?"
-: "Don't have an account?";
+        await checkAccount();
 
-document.getElementById("switchButton").textContent =
-createAccount ? "Sign In" : "Create Account";
-
-showMessage("");
+    } catch (error) {
+        showMessage("Could not connect to GameSense. Please try again.", true);
+    } finally {
+        button.disabled = false;
+        button.textContent = endpoint.includes("register")
+            ? "Create Account"
+            : "Sign In";
+    }
 }
 
-document.getElementById("switchButton").onclick = () => {
-setMode(!registering);
-};
+document.getElementById("registerForm").addEventListener("submit", event => {
+    event.preventDefault();
 
-form.addEventListener("submit", async event => {
-event.preventDefault();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
 
-const email = document.getElementById("loginEmail").value.trim();
-const password = document.getElementById("password").value;
+    sendAuth("/auth/register", email, password,
+        document.getElementById("registerButton"));
+});
 
-showMessage("Please wait...");
+document.getElementById("loginForm").addEventListener("submit", event => {
+    event.preventDefault();
 
-try {
-const response = await fetch(
-API + (registering ? "/auth/register" : "/auth/login"),
-{
-method: "POST",
-credentials: "include",
-headers: {
-"Content-Type": "application/json"
-},
-body: JSON.stringify({ email, password })
-}
-);
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
-const data = await response.json();
-
-if (!response.ok) {
-showMessage(data.error || "Something went wrong.", true);
-return;
-}
-
-showMessage("Account successful!");
-
-await checkAccount();
-
-} catch (error) {
-showMessage(
-"Could not connect. Check your internet connection and try again.",
-true
-);
-}
+    sendAuth("/auth/login", email, password,
+        document.getElementById("loginButton"));
 });
 
 async function checkAccount() {
-try {
-const response = await fetch(API + "/auth/me", {
-credentials: "include"
-});
+    try {
+        const response = await fetch(API + "/auth/me", {
+            credentials: "include"
+        });
 
-const data = await response.json();
+        const data = await response.json();
 
-if (!data.loggedIn) return;
+        if (!data.loggedIn) return;
 
-document.getElementById("authCard").style.display = "none";
-document.getElementById("dashboard").style.display = "block";
+        document.getElementById("authCard").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        document.getElementById("accountEmail").textContent = data.user.email;
 
-document.getElementById("accountEmail").textContent =
-data.user.email;
-
-checkPremium();
-
-} catch {
-showMessage("Unable to check your account.", true);
-}
+        checkPremium();
+    } catch (error) {
+        showMessage("Unable to check your account.", true);
+    }
 }
 
 async function checkPremium() {
-try {
-const response = await fetch(API + "/premium/status", {
-credentials: "include"
+    try {
+        const response = await fetch(API + "/premium/status", {
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        document.getElementById("premiumStatus").textContent =
+            response.ok && data.entitlements?.length
+            ? data.entitlements.map(item => item.plan.toUpperCase()).join(", ")
+            : "Free";
+    } catch {
+        document.getElementById("premiumStatus").textContent = "Unavailable";
+    }
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    try {
+        const response = await fetch(API + "/auth/logout", {
+            method: "POST",
+            credentials: "include"
+        });
+
+        if (!response.ok) throw new Error();
+
+        location.reload();
+    } catch {
+        document.getElementById("dashboardMessage").textContent =
+            "Unable to sign out. Please try again.";
+    }
 });
-
-const data = await response.json();
-
-if (!response.ok) {
-document.getElementById("premiumStatus").textContent =
-"Unavailable";
-return;
-}
-
-document.getElementById("premiumStatus").textContent =
-data.entitlements?.length
-? data.entitlements.map(item => item.plan.toUpperCase()).join(", ")
-: "Free";
-
-} catch {
-document.getElementById("premiumStatus").textContent =
-"Unable to check";
-}
-}
-
-document.getElementById("logoutButton").onclick = async () => {
-try {
-await fetch(API + "/auth/logout", {
-method: "POST",
-credentials: "include"
-});
-
-location.reload();
-
-} catch {
-document.getElementById("dashboardMessage").textContent =
-"Could not sign out. Please try again.";
-}
-};
 
 checkAccount();
 </script>
-
 </body>
 </html>
